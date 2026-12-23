@@ -9,5 +9,6 @@
       "source": "./",
       "description": "Hand-drawn explainer diagrams for apps and repos, with a layout chosen to fit each story."
     }
-  ]
+  ],
+  "description": "Archy: explainer diagrams for apps and repos"
 }
