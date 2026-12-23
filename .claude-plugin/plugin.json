@@ -1,0 +1,20 @@
+{
+  "name": "archy",
+  "displayName": "Archy",
+  "version": "1.0.0",
+  "description": "Hand-drawn explainer diagrams for apps and repos, with a layout chosen to fit each story.",
+  "author": {
+    "name": "Atharva Deo",
+    "url": "https://x.com/atharvav75"
+  },
+  "license": "MIT",
+  "keywords": [
+    "diagrams",
+    "architecture",
+    "readme",
+    "explainer",
+    "hackathon",
+    "visualization"
+  ],
+  "repository": "https://github.com/atharvavdeo/archy"
+}
