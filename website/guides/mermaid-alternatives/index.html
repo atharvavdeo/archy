@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mermaid alternatives, and when to keep Mermaid | Archy</title>
+<meta name="description" content="Compare Mermaid with D2, PlantUML, Excalidraw and Archy: who places the boxes, what file you get, and which one fits a README, a talk or a whiteboard.">
+<link rel="canonical" href="{{site}}/guides/mermaid-alternatives/">
+<meta name="theme-color" content="#f4c430">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Archy"><meta property="og:title" content="Mermaid alternatives, and when to keep Mermaid"><meta property="og:description" content="Compare Mermaid with D2, PlantUML, Excalidraw and Archy: who places the boxes, what file you get, and which one fits a README, a talk or a whiteboard."><meta property="og:url" content="{{site}}/guides/mermaid-alternatives/"><meta property="og:image" content="{{site}}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:creator" content="@atharvav75"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mermaid alternatives, and when to keep Mermaid","description":"Compare Mermaid with D2, PlantUML, Excalidraw and Archy: who places the boxes, what file you get, and which one fits a README, a talk or a whiteboard.","image":"{{site}}/og.png","mainEntityOfPage":"{{site}}/guides/mermaid-alternatives/","author":{"@type":"Person","name":"Atharva Deo","url":"https://github.com/atharvavdeo","@id":"{{site}}/#atharva"},"datePublished":"2026-12-25","dateModified":"2026-12-25"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Archy","item":"{{site}}/"},{"@type":"ListItem","position":2,"name":"Mermaid alternatives, and when to keep Mermaid","item":"{{site}}/guides/mermaid-alternatives/"}]}</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wheat"><a class="brand" href="{{base}}" aria-label="Archy home">{{part:mark}}<span>Archy</span></a><nav aria-label="Main"><a href="{{base}}#shapes">Layouts</a><a href="{{base}}#how">How it works</a><a href="{{base}}#faq">Questions</a></nav><a class="star" href="https://github.com/atharvavdeo/archy"><span>Star on GitHub</span></a></header>
+<main id="main"><article class="prose">
+<h1>Mermaid alternatives, and when to keep Mermaid</h1>
+<p class="lead">Keep Mermaid if your diagram lives in Markdown and changes with the code. Look elsewhere when you need control over the layout, a hand-drawn look, or a picture for people who have never seen the project. We make Archy, one of the tools below.</p>
+<h2>Side by side</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Tool</th><th scope="col">How you make it</th><th scope="col">Who places the boxes</th><th scope="col">Good for</th></tr></thead><tbody>
+<tr><th scope="row">Mermaid</th><td>Write text</td><td>Automatic layout</td><td>READMEs and docs on GitHub</td></tr>
+<tr><th scope="row">D2</th><td>Write text</td><td>Automatic layout, with a choice of engines</td><td>Architecture diagrams kept as code</td></tr>
+<tr><th scope="row">PlantUML</th><td>Write text</td><td>Automatic layout</td><td>UML</td></tr>
+<tr><th scope="row">Excalidraw</th><td>Draw by hand</td><td>You</td><td>Whiteboards and quick sketches</td></tr>
+<tr><th scope="row">Archy</th><td>Ask your coding agent</td><td>Your agent, for each picture</td><td>Explaining a project to someone new</td></tr>
+</tbody></table></div>
+<h2>Keep Mermaid when the text matters more than the look</h2>
+<p>GitHub draws Mermaid inside Markdown files, so there is no image to export or commit. A change to the diagram shows up as a changed line in the pull request.</p>
+<h2>Choose D2 or PlantUML to stay with text</h2>
+<p>Both keep the diagram as code. D2 has a sketch mode that makes the output look hand-drawn. PlantUML covers the UML diagram types. GitHub does not draw either one inside a README, so you export an image.</p>
+<h2>Choose Excalidraw to draw it yourself</h2>
+<p>You put every box where you want it, alone or with other people on the same board. It takes your time instead of an agent's.</p>
+<h2>Choose Archy when a newcomer has to understand it</h2>
+<p>Archy is a free skill for coding agents such as Claude Code, Codex and Cursor. The agent reads your repo, picks a layout that suits the story and writes an SVG and a PNG with real logos.</p>
+<figure data-sk><a class="zoom" href="{{base}}img/lanes-1600.webp"><img src="/img/lanes-1600.webp" srcset="/img/lanes-800.webp 800w, /img/lanes-1600.webp 1600w" sizes="(max-width:900px) 92vw, 900px" width="1600" height="900" loading="lazy" alt="Sequence diagram of a Razorpay payment made with Archy"></a><figcaption>A payment drawn as lanes. Unofficial, made from public sources.</figcaption></figure><p><button class="cmd" data-copy="npx skills add atharvavdeo/archy" data-sk><code>npx skills add atharvavdeo/archy</code><span class="cmd-act" aria-live="polite">Copy</span></button></p>
+<p>It has costs. The agent uses your plan or tokens, the picture does not update itself, and you should check it against the code before you publish. See <a href="{{base}}guides/claude-code-architecture-diagram/">how to make one with Claude Code</a>.</p>
+</article></main>
+{{part:footer}}
+<script type="module" src="/src/guide.js"></script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to explain a hackathon project in one diagram | Archy</title>
+<meta name="description" content="Five steps for one clear project diagram: pick a story, choose a layout, show a failure, write plain labels and test it from across the room.">
+<link rel="canonical" href="{{site}}/guides/hackathon-project-diagram/">
+<meta name="theme-color" content="#f4c430">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Archy"><meta property="og:title" content="How to explain a hackathon project in one diagram"><meta property="og:description" content="Five steps for one clear project diagram: pick a story, choose a layout, show a failure, write plain labels and test it from across the room."><meta property="og:url" content="{{site}}/guides/hackathon-project-diagram/"><meta property="og:image" content="{{site}}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:creator" content="@atharvav75"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to explain a hackathon project in one diagram","description":"Five steps for one clear project diagram: pick a story, choose a layout, show a failure, write plain labels and test it from across the room.","image":"{{site}}/og.png","mainEntityOfPage":"{{site}}/guides/hackathon-project-diagram/","author":{"@type":"Person","name":"Atharva Deo","url":"https://github.com/atharvavdeo","@id":"{{site}}/#atharva"},"datePublished":"2026-12-25","dateModified":"2026-12-25"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Archy","item":"{{site}}/"},{"@type":"ListItem","position":2,"name":"How to explain a hackathon project in one diagram","item":"{{site}}/guides/hackathon-project-diagram/"}]}</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wheat"><a class="brand" href="{{base}}" aria-label="Archy home">{{part:mark}}<span>Archy</span></a><nav aria-label="Main"><a href="{{base}}#shapes">Layouts</a><a href="{{base}}#how">How it works</a><a href="{{base}}#faq">Questions</a></nav><a class="star" href="https://github.com/atharvavdeo/archy"><span>Star on GitHub</span></a></header>
+<main id="main"><article class="prose">
+<h1>How to explain a hackathon project in one diagram</h1>
+<p class="lead">Judges meet your project once, for a few minutes. One picture that follows a single user from start to finish explains more than a slide of logos.</p>
+<h2>1. Pick one story</h2>
+<p>Choose one person and one thing they want done. "Meera orders lunch" is a story. "Our microservices" is not. Everything in the picture should help that one thing happen. Leave out the login screen, the admin panel and any tool that plays no part in it.</p>
+<h2>2. Let the story choose the layout</h2>
+<ul><li>If one thing passes through stages, number the stages from top to bottom.</li><li>If people or systems take turns, give each one a lane.</li><li>If something moves through a place, draw the place.</li><li>If the point is what you built, group the parts and draw the connections.</li></ul>
+<figure data-sk><a class="zoom" href="{{base}}img/flow-1600.webp"><img src="/img/flow-1600.webp" srcset="/img/flow-800.webp 800w, /img/flow-1600.webp 1600w" sizes="(max-width:900px) 92vw, 900px" width="1600" height="900" alt="Numbered flow showing how Google Drive syncs a file"></a><figcaption>A file syncing, drawn as numbered stages. Unofficial, made from public sources.</figcaption></figure>
+<h2>3. Show one thing going wrong</h2>
+<p>Judges often ask what happens when something fails. Draw one failure in red and the recovery beside it: the payment times out, so the order is held and retried. If your project does not handle that case yet, say so in the picture or pick a failure it does handle.</p>
+<h2>4. Write labels a stranger can read</h2>
+<p>Use verbs and plain words. "Checks the address" beats "Geo validation service". Put the name of the tool underneath in smaller type if judges need to know it.</p>
+<h2>5. Test it from the back of the room</h2>
+<p>Show the slide on a laptop and stand three metres away. Remove words until you can read the rest. Then ask someone outside your team to explain the project back to you using only the picture.</p>
+<h2>Do it with Archy</h2>
+<p>Archy is a free skill that has your coding agent do this from your repo. Install it, then paste the request below into Claude Code, Codex, Cursor or another agent that reads skills.</p>
+<p><button class="cmd" data-copy="npx skills add atharvavdeo/archy" data-sk><code>npx skills add atharvavdeo/archy</code><span class="cmd-act" aria-live="polite">Copy</span></button></p>
+<p><q>Use archy to explain our project to hackathon judges in one 16:9 slide. Show one thing going wrong and how it recovers.</q></p><p>Check every arrow against what your code does before you present it.</p>
+</article></main>
+{{part:footer}}
+<script type="module" src="/src/guide.js"></script>
+</body></html>

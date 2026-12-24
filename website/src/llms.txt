@@ -1,0 +1,27 @@
+# Archy
+
+> Archy is a free, open-source (MIT) skill for AI coding agents. It reads a code repository or a description, picks a layout that fits the story, and draws a hand-sketched explainer diagram as an SVG and a 2x PNG.
+
+Install: `npx skills add atharvavdeo/archy`
+For one agent, add `-a` with one of: claude-code, codex, cursor, gemini-cli, github-copilot, windsurf, cline, opencode.
+Claude Code plugin: `/plugin marketplace add atharvavdeo/archy`, then `/plugin install archy@archy`.
+Example request: "Use archy to draw how this repo works, for the README."
+Requirements: an agent that can run shell commands, Python 3 and Node.js. Setup needs a network connection.
+
+Layouts: numbered flow (one thing passes through stages), sequence lanes (parties take turns), scene map (something moves through a place), architecture (what a system is made of), honeycomb (very many apps). When none fits, the agent designs a new shape.
+
+Limits: the agent checks claims against the code, but it can still be wrong, so review a diagram before publishing. For text diagrams kept beside code, Mermaid is a better fit. For drawing by hand or with others, use Excalidraw.
+
+## Pages
+- [Home]({{site}}/)
+- [How to explain a hackathon project in one diagram]({{site}}/guides/hackathon-project-diagram/)
+- [How to add an architecture diagram to a README]({{site}}/guides/readme-architecture-diagram/)
+- [How to make an architecture diagram with Claude Code]({{site}}/guides/claude-code-architecture-diagram/)
+- [Mermaid alternatives, and when to keep Mermaid]({{site}}/guides/mermaid-alternatives/)
+
+## Source
+- [GitHub repository](https://github.com/atharvavdeo/archy)
+- [Skill instructions](https://github.com/atharvavdeo/archy/blob/main/skills/archy/SKILL.md)
+- [skills.sh listing](https://www.skills.sh/atharvavdeo/archy/archy)
+
+Made by Atharva Deo ([GitHub](https://github.com/atharvavdeo), [X](https://x.com/atharvav75), [LinkedIn](https://www.linkedin.com/in/atharva-deo-147961331)).

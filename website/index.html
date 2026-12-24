@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archy: free diagram skill for Claude Code, Codex and Cursor</title>
+<meta name="description" content="Archy reads your repo and draws a hand-sketched architecture, flow or sequence diagram for your README, slides or pitch. A free, open-source skill for AI coding agents.">
+<link rel="canonical" href="{{site}}/">
+<meta name="theme-color" content="#1b3cb4">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Archy">
+<meta property="og:title" content="Your project works. Now show it.">
+<meta property="og:description" content="Archy is a free skill for AI coding agents. It reads your repo, picks a layout that fits and draws the diagram.">
+<meta property="og:url" content="{{site}}/"><meta property="og:image" content="{{site}}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A diagram drawn in light standing in a wheat field, under the words: Your project works. Now show it.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@atharvav75">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"{{site}}/#archy","name":"Archy","url":"{{site}}/","image":"{{site}}/og.png","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","softwareVersion":"1.0.1","license":"https://opensource.org/license/mit","description":"A free agent skill that reads a code repository and draws hand-sketched explainer diagrams as SVG and PNG.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"{{site}}/#atharva"},"sameAs":["https://github.com/atharvavdeo/archy","https://www.skills.sh/atharvavdeo/archy/archy","https://plugandship.dev/p/archy","https://skills-hub.ai/skills/archy"]},{"@type":"Person","@id":"{{site}}/#atharva","name":"Atharva Deo","sameAs":["https://github.com/atharvavdeo","https://x.com/atharvav75","https://www.linkedin.com/in/atharva-deo-147961331"]},{"@type":"WebSite","name":"Archy","url":"{{site}}/"}]}</script>
+<script type="application/ld+json">{{faq}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Archy, back to top">{{part:mark}}<span>Archy</span></a>
+  <nav aria-label="Main"><a href="#shapes">Layouts</a><a href="#how">How it works</a><a href="#yours">Make it yours</a><a href="#faq">Questions</a></nav>
+  <a class="star" href="https://github.com/atharvavdeo/archy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span>Star on GitHub</span><b id="stars" hidden></b></a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-pin">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <h1><span class="ln"><span>Your project works.</span></span> <span class="ln"><span>Now show it.</span></span></h1>
+        <p>Archy is a free skill for AI coding agents. It reads your repo, picks a layout that fits and draws the diagram.</p>
+      </div>
+      <aside class="side side-l" data-sk aria-hidden="true"><p>Reading your repo</p><ul id="files"></ul></aside>
+      <aside class="side side-r" data-sk><p>The story picks the layout</p><div id="picker" role="group" aria-label="Show a layout"></div></aside>
+      <div class="dock" data-sk>
+        <div class="dock-top">
+          <div class="agents" role="group" aria-label="Choose your agent" id="agents"></div>
+        </div>
+        <div class="dock-row">
+          <code id="cmd" tabindex="0">npx skills add atharvavdeo/archy</code>
+          <button class="btn yellow" id="copy" data-sk><span>Copy command</span></button>
+        </div>
+        <div class="dock-foot"><button id="copyPrompt" type="button">Or copy a prompt and paste it to your agent</button><span id="copyNote" role="status"></span></div>
+      </div>
+    </div>
+    <div class="fly" aria-hidden="true"><p>You built it.</p><p>You know how it works.</p><p>Now make them see it.</p></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap how-grid">
+    <div class="how-head"><h2>One request, four steps</h2><p class="lead">You ask in plain words. Your agent does the rest and hands you an SVG and a PNG at double size.</p></div>
+    <div class="flow">
+      <div class="spine"><i id="spineDot"></i></div>
+      <article class="step" data-sk><div><h3>Read</h3><p>The agent reads your repo or your description. It asks at most five short questions.</p></div><span class="tag">your code</span><div class="demo demo-read"><i>README.md</i><i>api/orders.py</i><i>db/schema.sql</i><i>package.json</i></div></article>
+      <article class="step" data-sk><div><h3>Choose</h3><p>It matches the story to a layout and tells you why. If none fits, it designs a new one in the same style.</p></div><span class="tag">not a template</span><div class="demo demo-pick" id="pickDemo"></div></article>
+      <article class="step" data-sk><div><h3>Draw</h3><p>It writes a short Python script that places every box, arrow and logo.</p></div><span class="tag">real logos</span><div class="demo demo-draw"><svg viewBox="0 0 300 90" id="drawDemo" aria-hidden="true"></svg></div></article>
+      <article class="step" data-sk><div><h3>Check</h3><p>It opens the picture, fixes overlaps and cut-off text, then checks each claim against your code.</p></div><span class="tag green">before you see it</span><div class="demo demo-check" aria-hidden="true"><i>Overlap</i><i>Moved</i></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="shapes" id="shapes">
+  <div class="shapes-pin wrap">
+    <div class="shapes-txt">
+      <h2>The story picks the layout</h2>
+      <p class="lead">Ask an AI for four diagrams and you usually get the same boxes four times. Archy looks at what your project is mostly about first.</p>
+      <ol id="shapeList">
+        <li><button type="button"><b>Something passes through stages</b><span>A file syncing. You get a numbered flow.</span></button></li>
+        <li><button type="button"><b>People take turns</b><span>A payment clearing. You get sequence lanes.</span></button></li>
+        <li><button type="button"><b>Something moves through a place</b><span>A taxi ride. You get a map.</span></button></li>
+        <li><button type="button"><b>Parts connect to parts</b><span>A meeting app. You get an architecture.</span></button></li>
+        <li><button type="button"><b>There are very many apps</b><span>A large platform. You get a honeycomb.</span></button></li>
+      </ol>
+    </div>
+    <div class="shapes-stage" data-sk>
+      <figure><a class="zoom" href="{{base}}img/flow-1600.webp"><img src="/img/flow-1600.webp" srcset="/img/flow-800.webp 800w, /img/flow-1600.webp 1600w" sizes="(max-width:900px) 92vw, 62vw" width="1600" height="900" alt="Numbered flow diagram made by Archy showing how Google Drive syncs a file in six steps" loading="lazy"></a><figcaption>Google Drive. Unofficial, made from public sources.</figcaption></figure>
+      <figure><a class="zoom" href="{{base}}img/lanes-1600.webp"><img src="/img/lanes-1600.webp" srcset="/img/lanes-800.webp 800w, /img/lanes-1600.webp 1600w" sizes="(max-width:900px) 92vw, 62vw" width="1600" height="900" alt="Sequence diagram made by Archy showing a Razorpay payment between buyer, shop, gateway and banks" loading="lazy"></a><figcaption>Razorpay. Unofficial, made from public sources.</figcaption></figure>
+      <figure><a class="zoom" href="{{base}}img/map-1600.webp"><img src="/img/map-1600.webp" srcset="/img/map-800.webp 800w, /img/map-1600.webp 1600w" sizes="(max-width:900px) 92vw, 62vw" width="1600" height="900" alt="Street map diagram made by Archy showing how a ride app matches a driver and a passenger" loading="lazy"></a><figcaption>ZipCab, an invented product.</figcaption></figure>
+      <figure><a class="zoom" href="{{base}}img/architecture-1600.webp"><img src="/img/architecture-1600.webp" srcset="/img/architecture-800.webp 800w, /img/architecture-1600.webp 1600w" sizes="(max-width:900px) 92vw, 62vw" width="1600" height="900" alt="Architecture diagram made by Archy showing the parts of Webex Meetings and how they connect" loading="lazy"></a><figcaption>Webex Meetings. Unofficial, made from public sources.</figcaption></figure>
+      <figure><a class="zoom" href="{{base}}img/honeycomb-1600.webp"><img src="/img/honeycomb-1600.webp" srcset="/img/honeycomb-800.webp 800w, /img/honeycomb-1600.webp 1600w" sizes="(max-width:900px) 92vw, 62vw" width="1600" height="900" alt="Honeycomb diagram made by Archy grouping the many apps of an online shop into clusters" loading="lazy"></a><figcaption>ShopMint, an invented product.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="fresh" id="fresh">
+  <div class="wrap fresh-head"><h2>When no layout fits, it draws a new one</h2><p class="lead">Four more, each with its own shape, colours and font. All made with Archy.</p></div>
+  <article class="panel" style="--bg:#f4f9ff" id="berg"><div class="panel-in wrap"><div><h3>What sits underneath</h3><p>An iceberg. The part people see, and the work below it.</p></div><a class="zoom" href="{{base}}img/iceberg-1600.webp"><img src="/img/iceberg-1600.webp" srcset="/img/iceberg-800.webp 800w, /img/iceberg-1600.webp 1600w" sizes="(max-width:900px) 100vw, 72vw" width="1600" height="900" alt="Iceberg diagram made by Archy showing the hidden work behind a log in button" loading="lazy"></a></div></article>
+  <article class="panel dark" style="--bg:#15171c"><div class="panel-in wrap"><div><h3>What waits for what</h3><p>A timeline. Six jobs on one clock, and the slow one in red.</p></div><a class="zoom" href="{{base}}img/waterfall-1600.webp"><img src="/img/waterfall-1600.webp" srcset="/img/waterfall-800.webp 800w, /img/waterfall-1600.webp 1600w" sizes="(max-width:900px) 100vw, 72vw" width="1600" height="900" alt="Dark timeline diagram made by Archy showing the steps of loading a web page" loading="lazy"></a></div></article>
+  <article class="panel" style="--bg:#fff5dd"><div class="panel-in wrap"><div><h3>How a search narrows</h3><p>Shrinking rows. Sixteen suspects, then eight, four, two.</p></div><a class="zoom" href="{{base}}img/bisect-1600.webp"><img src="/img/bisect-1600.webp" srcset="/img/bisect-800.webp 800w, /img/bisect-1600.webp 1600w" sizes="(max-width:900px) 100vw, 72vw" width="1600" height="900" alt="Diagram made by Archy showing how git bisect finds a bad commit in four tests" loading="lazy"></a></div></article>
+  <article class="panel" style="--bg:#fdf0f6"><div class="panel-in wrap"><div><h3>What state it is in</h3><p>A ring. One seat goes round, and falls back if time runs out.</p></div><a class="zoom" href="{{base}}img/cycle-1600.webp"><img src="/img/cycle-1600.webp" srcset="/img/cycle-800.webp 800w, /img/cycle-1600.webp 1600w" sizes="(max-width:900px) 100vw, 72vw" width="1600" height="900" alt="Ring diagram made by Archy showing the states of a cinema seat, an invented example" loading="lazy"></a></div></article>
+</section>
+
+<section class="four" id="four">
+  <div class="wrap">
+    <h2>One project, four different pictures</h2>
+    <p class="lead">Drawn for säkring, an app that tells people what they may be owed after a road accident.</p>
+  </div>
+  <div class="fan" id="fan">
+    <figure data-sk><a class="zoom" href="{{base}}img/sakring-1-1600.webp"><img src="/img/sakring-1-1600.webp" srcset="/img/sakring-1-800.webp 800w, /img/sakring-1-1600.webp 1600w" sizes="(max-width:900px) 86vw, 44vw" width="1600" height="1130" alt="How säkring works, drawn as a numbered flow" loading="lazy"></a><figcaption>How it works</figcaption></figure>
+    <figure data-sk><a class="zoom" href="{{base}}img/sakring-2-1600.webp"><img src="/img/sakring-2-1600.webp" srcset="/img/sakring-2-800.webp 800w, /img/sakring-2-1600.webp 1600w" sizes="(max-width:900px) 86vw, 44vw" width="1600" height="1140" alt="Who talks to whom in säkring, drawn as sequence lanes" loading="lazy"></a><figcaption>Who talks to whom</figcaption></figure>
+    <figure data-sk><a class="zoom" href="{{base}}img/sakring-3-1600.webp"><img src="/img/sakring-3-1600.webp" srcset="/img/sakring-3-800.webp 800w, /img/sakring-3-1600.webp 1600w" sizes="(max-width:900px) 86vw, 44vw" width="1600" height="1150" alt="What säkring is made of, drawn as an architecture" loading="lazy"></a><figcaption>What it is made of</figcaption></figure>
+    <figure data-sk><a class="zoom" href="{{base}}img/sakring-4-1600.webp"><img src="/img/sakring-4-1600.webp" srcset="/img/sakring-4-800.webp 800w, /img/sakring-4-1600.webp 1600w" sizes="(max-width:900px) 86vw, 44vw" width="1600" height="986" alt="How a new country is added to säkring, drawn as a funnel" loading="lazy"></a><figcaption>How a new country is added</figcaption></figure>
+  </div>
+</section>
+
+<section class="yours" id="yours">
+  <div class="wrap yours-grid">
+    <div class="yours-ctl">
+      <h2>Make it yours</h2>
+      <p class="lead">Change the name, colour or font here to see the idea. With Archy you ask in a sentence.</p>
+      <label>Project name<input id="pName" value="Tiffin" maxlength="14" autocomplete="off" spellcheck="false"></label>
+      <div class="row" role="group" aria-label="Colour" id="swatches"></div>
+      <div class="row" role="group" aria-label="Font" id="fonts"></div>
+      <button class="say" id="say" type="button"><span id="sayText"></span><em>Copy</em></button>
+    </div>
+    <div class="yours-art" data-sk><svg id="art" viewBox="0 0 760 470" role="img" aria-label="Example diagram that changes with your choices"></svg></div>
+  </div>
+</section>
+
+<section class="uses" id="uses">
+  <div class="wrap">
+    <h2>What to ask for</h2>
+    <p class="lead">Pick one, paste it to your agent and change the words.</p>
+    <div class="use-list">
+      <button type="button" data-copy="Use archy to explain our project to hackathon judges in one 16:9 slide. Show one thing going wrong and how it recovers."><b>Hackathon pitch</b><span>Use archy to explain our project to hackathon judges in one 16:9 slide. Show one thing going wrong and how it recovers.</span><em>Copy</em></button>
+      <button type="button" data-copy="Use archy to draw how this repo works, for the README."><b>README</b><span>Use archy to draw how this repo works, for the README.</span><em>Copy</em></button>
+      <button type="button" data-copy="Use archy to draw the TCP handshake for my networks assignment. Keep the labels short enough to print on A4."><b>Assignment</b><span>Use archy to draw the TCP handshake for my networks assignment. Keep the labels short enough to print on A4.</span><em>Copy</em></button>
+      <button type="button" data-copy="Use archy to make a 16:9 post showing how our app handles an order from payment to the kitchen."><b>Social post</b><span>Use archy to make a 16:9 post showing how our app handles an order from payment to the kitchen.</span><em>Copy</em></button>
+    </div>
+  </div>
+</section>
+
+<section class="versus" id="versus">
+  <div class="wrap">
+    <h2>When to use something else</h2>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col"></th><th scope="col">Archy</th><th scope="col">Mermaid</th><th scope="col">Excalidraw</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Best for</th><td>Explaining a project to someone new</td><td>Diagrams kept as text beside the code</td><td>Sketching by hand, or together on a board</td></tr>
+        <tr><th scope="row">Who places the boxes</th><td>Your agent, for each story</td><td>An automatic layout engine</td><td>You</td></tr>
+        <tr><th scope="row">You get</th><td>SVG and PNG</td><td>Text that GitHub can draw for you</td><td>An editable board, plus SVG and PNG</td></tr>
+        <tr><th scope="row">To change it</th><td>Ask again in plain words</td><td>Edit the text</td><td>Drag things around</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>What is Archy?</summary><p>Archy is a free, open-source skill for AI coding agents. It reads your repo or a description, picks a layout that fits the story and draws a hand-sketched diagram as an SVG and a PNG.</p></details>
+      <details><summary>Which agents does Archy work with?</summary><p>It installs in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode and other agents that read SKILL.md files. The agent must be able to run commands, and you need Python 3 and Node.js.</p></details>
+      <details><summary>Is Archy free?</summary><p>Yes. Archy is free under the MIT licence. Your coding agent still uses its own plan or tokens while it works.</p></details>
+      <details><summary>Does Archy upload my code?</summary><p>Archy's scripts do not upload your code. Your agent reads your files the way it does for any other task, so its own privacy terms apply. Setup downloads icons, fonts and a browser for rendering.</p></details>
+      <details><summary>How is Archy different from Mermaid?</summary><p>Mermaid turns text into a diagram with an automatic layout, which suits documentation that changes often. Archy has your agent compose each picture for a reader who has never seen the project, with real logos, plain words and a layout chosen for that story. The <a href="{{base}}guides/mermaid-alternatives/">guide to Mermaid alternatives</a> compares five tools.</p></details>
+      <details><summary>Can I use my own colours and fonts?</summary><p>Yes. Ask for them in the same request, for example "use the Poppins font and swap the blue for #7c3aed".</p></details>
+      <details><summary>Are the diagrams always right?</summary><p>No. Archy tells the agent to check every claim against your code and to look at the picture before handing it over, but it can still make mistakes. Look at it yourself before you publish.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+{{part:footer}}
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

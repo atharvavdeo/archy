@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make an architecture diagram with Claude Code | Archy</title>
+<meta name="description" content="Make an architecture diagram of your repo with Claude Code: install a free skill, ask in plain words, check the arrows and save an SVG and a PNG.">
+<link rel="canonical" href="{{site}}/guides/claude-code-architecture-diagram/">
+<meta name="theme-color" content="#f4c430">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Archy"><meta property="og:title" content="How to make an architecture diagram with Claude Code"><meta property="og:description" content="Make an architecture diagram of your repo with Claude Code: install a free skill, ask in plain words, check the arrows and save an SVG and a PNG."><meta property="og:url" content="{{site}}/guides/claude-code-architecture-diagram/"><meta property="og:image" content="{{site}}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:creator" content="@atharvav75"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to make an architecture diagram with Claude Code","description":"Make an architecture diagram of your repo with Claude Code: install a free skill, ask in plain words, check the arrows and save an SVG and a PNG.","image":"{{site}}/og.png","mainEntityOfPage":"{{site}}/guides/claude-code-architecture-diagram/","author":{"@type":"Person","name":"Atharva Deo","url":"https://github.com/atharvavdeo","@id":"{{site}}/#atharva"},"datePublished":"2026-12-25","dateModified":"2026-12-25"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Archy","item":"{{site}}/"},{"@type":"ListItem","position":2,"name":"How to make an architecture diagram with Claude Code","item":"{{site}}/guides/claude-code-architecture-diagram/"}]}</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wheat"><a class="brand" href="{{base}}" aria-label="Archy home">{{part:mark}}<span>Archy</span></a><nav aria-label="Main"><a href="{{base}}#shapes">Layouts</a><a href="{{base}}#how">How it works</a><a href="{{base}}#faq">Questions</a></nav><a class="star" href="https://github.com/atharvavdeo/archy"><span>Star on GitHub</span></a></header>
+<main id="main"><article class="prose">
+<h1>How to make an architecture diagram with Claude Code</h1>
+<p class="lead">Claude Code can already read your repo. Add a drawing skill, ask for the diagram in plain words, then check each arrow against the code. You end up with an SVG and a PNG.</p>
+<h2>Install the skill</h2>
+<p>Archy is free and open source. You need Python 3 and Node.js.</p>
+<p><button class="cmd" data-copy="npx skills add atharvavdeo/archy -a claude-code" data-sk><code>npx skills add atharvavdeo/archy -a claude-code</code><span class="cmd-act" aria-live="polite">Copy</span></button></p>
+<p>You can also install it as a plugin. Type these inside Claude Code:</p>
+<pre><code>/plugin marketplace add atharvavdeo/archy
+/plugin install archy@archy</code></pre>
+<h2>Ask for one picture with one job</h2>
+<p>Say who will look at it and where it will go. A picture for a new teammate needs different parts from one for a customer.</p>
+<ul><li><q>Use archy to draw how this repo works, for the README.</q></li><li><q>Use archy to show what happens when a payment fails, for the support team.</q></li><li><q>Use archy to explain our sync, as a 16:9 slide.</q></li></ul>
+<p>The agent may ask up to five short questions. It then picks a layout and tells you why.</p>
+<figure data-sk><a class="zoom" href="{{base}}img/architecture-1600.webp"><img src="/img/architecture-1600.webp" srcset="/img/architecture-800.webp 800w, /img/architecture-1600.webp 1600w" sizes="(max-width:900px) 92vw, 900px" width="1600" height="900" loading="lazy" alt="Architecture diagram of Webex Meetings made with Archy"></a><figcaption>Webex Meetings, drawn as an architecture. Unofficial, made from public sources.</figcaption></figure>
+<h2>Pick the layout by what happens</h2>
+<ul><li><strong>Architecture</strong> shows what a system is made of.</li><li><strong>Numbered flow</strong> follows one thing through stages, such as a file being synced.</li><li><strong>Sequence lanes</strong> show parties taking turns, such as a shop, a gateway and a bank.</li></ul>
+<h2>Check the result</h2>
+<p>An agent can draw a connection that does not exist. Follow each arrow and find the code that does it. If you cannot, ask the agent to show you the file or remove the arrow.</p>
+<h2>When plain Mermaid is enough</h2>
+<p>Claude Code can write Mermaid without any skill. Choose that when the diagram lives in Markdown and changes often. The <a href="{{base}}guides/mermaid-alternatives/">comparison of Mermaid alternatives</a> covers the trade.</p>
+<h2>Use another agent</h2>
+<p>The same skill installs in Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, Cline and OpenCode. Leave out <code>-a claude-code</code> and the installer asks where to put it.</p>
+</article></main>
+{{part:footer}}
+<script type="module" src="/src/guide.js"></script>
+</body></html>
