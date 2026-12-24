@@ -10,6 +10,7 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-8250df)](CONTRIBUTING.md)
 
 [![Featured on Plug and Ship](https://plugandship.dev/badge/archy.svg)](https://plugandship.dev/p/archy)
+[![Listed on Claude Code Marketplace](https://www.claudemarketplace.net/badge/listed.svg)](https://www.claudemarketplace.net/skills/archy)
 
 [Install](#install) · [Try it](#try-it) · [Gallery](#gallery) · [Make it yours](#make-it-yours) · [Contribute](CONTRIBUTING.md)
 
