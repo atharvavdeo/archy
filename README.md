@@ -50,25 +50,38 @@ You get an SVG and a 2x PNG.
 
 ## Gallery
 
-### One real project, four different pictures
+Click any picture to enlarge it.
 
-Drawn for säkring, an app that tells people what they may be owed after a road accident.
+### The story picks the shape
 
-![How säkring works: a numbered flow](docs/showcase/1-how-it-works.png)
+**Numbered flow.** One thing passes through stages: a file syncing in Google Drive.
 
-| Who talks to whom | What it is made of | How a new country is added |
-|:---:|:---:|:---:|
-| [![Sequence lanes](docs/showcase/2-who-talks-to-whom.png)](docs/showcase/2-who-talks-to-whom.png) | [![Architecture](docs/showcase/3-made-of.png)](docs/showcase/3-made-of.png) | [![Funnel](docs/showcase/4-new-country.png)](docs/showcase/4-new-country.png) |
+![How Google Drive syncs a file, drawn as a numbered flow](docs/showcase/google-drive-sync.png)
 
-### Five starting shapes
+**Sequence lanes.** Parties take turns: a Razorpay payment.
 
-The products in these examples are invented. Click any picture to enlarge it.
+![How a Razorpay payment works, drawn as sequence lanes](docs/showcase/razorpay-payment.png)
+
+**Architecture.** What a system is made of: Webex Meetings.
+
+![Webex Meetings architecture](docs/showcase/webex-architecture.png)
 
 | | |
 |:---:|:---:|
-| [![Scene map](skills/archy/assets/example-scene.png)](skills/archy/assets/example-scene.png)<br>**Scene map**: something moves through a place | [![Sequence lanes](skills/archy/assets/example-sequence.png)](skills/archy/assets/example-sequence.png)<br>**Sequence lanes**: parties take turns |
-| [![Architecture](skills/archy/assets/example-architecture.png)](skills/archy/assets/example-architecture.png)<br>**Architecture**: what the system is made of | [![Numbered flow](skills/archy/assets/example-flow.png)](skills/archy/assets/example-flow.png)<br>**Numbered flow**: one thing passes through stages |
-| [![Honeycomb](skills/archy/assets/example-honeycomb.png)](skills/archy/assets/example-honeycomb.png)<br>**Honeycomb**: many apps in clusters | **None of these fit?**<br>The agent designs a new shape in the same style, like the funnel above. |
+| [![Scene map](skills/archy/assets/example-scene.png)](skills/archy/assets/example-scene.png)<br>**Scene map**: something moves through a place | [![Honeycomb](skills/archy/assets/example-honeycomb.png)](skills/archy/assets/example-honeycomb.png)<br>**Honeycomb**: many apps in clusters |
+
+When none of the five fits, the agent designs a new shape in the same style.
+
+<sub>The Google Drive, Razorpay and Webex diagrams are unofficial explainers made from public sources. Archy is not affiliated with those companies, and their logos belong to them. ZipCab and ShopMint are invented.</sub>
+
+### One project, four different pictures
+
+Drawn for säkring, an app that tells people what they may be owed after a road accident.
+
+| | |
+|:---:|:---:|
+| [![How säkring works](docs/showcase/1-how-it-works.png)](docs/showcase/1-how-it-works.png)<br>**How it works**, as a numbered flow | [![Who talks to whom](docs/showcase/2-who-talks-to-whom.png)](docs/showcase/2-who-talks-to-whom.png)<br>**Who talks to whom**, as sequence lanes |
+| [![What it is made of](docs/showcase/3-made-of.png)](docs/showcase/3-made-of.png)<br>**What it is made of**, as an architecture | [![How a new country is added](docs/showcase/4-new-country.png)](docs/showcase/4-new-country.png)<br>**How a new country is added**, as a funnel |
 
 ## Make it yours
 
