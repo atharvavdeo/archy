@@ -3,9 +3,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // SITE_URL is the public address without a trailing slash; BASE is the path it is served from.
-// On Vercel the production address is filled in automatically.
-const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const SITE = (process.env.SITE_URL || (vercel ? `https://${vercel}` : 'https://atharvavdeo.github.io/archy')).replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://archy-skill.vercel.app').replace(/\/$/, '');
 const BASE = process.env.BASE_PATH || new URL(SITE + '/').pathname;
 const guides = existsSync('guides') ? readdirSync('guides') : [];
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
