@@ -9,6 +9,8 @@
 [![Listed on skills.sh](https://img.shields.io/badge/listed%20on-skills.sh-1e1e1e)](https://www.skills.sh/atharvavdeo/archy/archy)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-8250df)](CONTRIBUTING.md)
 
+[![Featured on Plug and Ship](https://plugandship.dev/badge/archy.svg)](https://plugandship.dev/p/archy)
+
 [Install](#install) · [Try it](#try-it) · [Gallery](#gallery) · [Make it yours](#make-it-yours) · [Contribute](CONTRIBUTING.md)
 
 </div>
