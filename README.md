@@ -6,6 +6,7 @@
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fatharvavdeo%2Farchy%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=2f6fdd)](.claude-plugin/plugin.json)
 [![Agent Skill](https://img.shields.io/badge/agent_skill-SKILL.md-2da44e)](skills/archy/SKILL.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757)](#install)
+[![Listed on skills.sh](https://img.shields.io/badge/listed%20on-skills.sh-1e1e1e)](https://www.skills.sh/atharvavdeo/archy/archy)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-8250df)](CONTRIBUTING.md)
 
 [Install](#install) · [Try it](#try-it) · [Gallery](#gallery) · [Make it yours](#make-it-yours) · [Contribute](CONTRIBUTING.md)
