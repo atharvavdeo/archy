@@ -7,6 +7,8 @@ description: Turns an app, repo or product into hand-drawn explainer diagrams wi
 
 A stranger should understand what was built and how it works from the image alone. Look at `assets/example-flow.png` (flow) and `assets/example-honeycomb.png` (many apps) before designing: match its feel, not its content.
 
+This skill needs its `scripts/` and `assets/` folders. If they are not next to this file, the copy is incomplete: ask the user to install the full skill with `npx skills add atharvavdeo/archy` (source: https://github.com/atharvavdeo/archy) and stop until they have.
+
 ## 1. Understand first
 - Read the repo: README, entry points, core logic, data models, config, dependencies. Read only what is needed.
 - Write down: who uses it, the trigger, each step, the rules that decide things, what is stored, where AI is used, what fails and what happens then, where a person steps in, the tech stack.
@@ -112,7 +114,7 @@ The palette and type above are defaults. If the user asks for their own, use the
 - Take the stack from dependency files and code, not guesses. Show only what is used.
 - Put each logo where it does its job (database logo on the storage box), plus the banner tiles.
 - Sources, in order: `simple-icons` (most products), `devicon` (developer tools, clouds), `@lobehub/icons-static-svg` (AI models and providers). All are npm packages.
-- Not found there: search the company's official brand or press page. If it cannot be fetched, write the name in a plain tile and say so.
+- Not found there: ask the user for the official logo file. Without one, write the name in a plain tile and say so. Do not search the web for logos.
 - Keep the logo's shape and official colour. No redrawing, stretching or hatching over it. Sketch style goes on the tile around it.
 - People in examples are invented first names, never real private individuals.
 

@@ -26,6 +26,8 @@ Ask most tools for four diagrams and you get the same boxes four times. Archy wo
 npx skills add atharvavdeo/archy
 ```
 
+One command for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode and other agents that read `SKILL.md`. Your agent needs to run shell commands, with Python 3 and Node.js installed.
+
 <details>
 <summary>Claude Code plugin, or by hand</summary>
 

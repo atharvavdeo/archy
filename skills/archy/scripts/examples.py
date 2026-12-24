@@ -150,7 +150,7 @@ def flow():
     head('cloud','How FileNest syncs a file','Drop a file once. It shows up everywhere you are allowed to see it.','FileNest is invented. The flow is a typical sync service, simplified.')
     rect(470,150,930,882,PANEL); text(496,190,'Inside one upload',24,head=True); text(1376,190,'report.pdf, 40 MB',16,MUTED,anchor='end')
     rect(486,208,898,808,hatch=YELLOW); spine(548,280,940)
-    steps=(('Notice','auto',['The desktop app sees a new file in the synced folder.','Mass encryption pauses the sync.']),
+    steps=(('Notice','auto',['The desktop app sees a new file in the synced folder.','If too many files change at once, the sync pauses.']),
     ('Ask','check first',['Name, folder and size go first. FileNest checks','sign-in, folder rights and free space.']),
     ('Send','resumable',['The file goes up in chunks over TLS. FileNest confirms','how many bytes have arrived.']),
     ('Commit','now it exists',['Owner, folder, checksum and revision are saved','once every byte is in.']),
