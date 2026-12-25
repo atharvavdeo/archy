@@ -1,6 +1,6 @@
 ---
 name: archy
-description: Turns an app, repo or product into hand-drawn explainer diagrams with clean type and real logos, choosing the layout from the story (scene map, sequence lanes, architecture, numbered flow, honeycomb). Also draws by hand in felt-tip, notebook or watercolour, and turns benchmarks and dull numbers into pictures. Use for README diagrams, hackathon slides and social posts explaining how something works, and whenever someone wants a picture that feels human, in any words, such as hand-drawn, human-like, doodle, sketch, whiteboard, artistic, aesthetic, unique, out of the box, not boring, "doesn't look like AI", "like I drew it myself".
+description: Turns an app, repo or product into a detailed, hand-sketched architecture or explainer diagram with real logos, numbered steps and clean type, choosing the layout from the story (architecture, scene map, sequence lanes, numbered flow, honeycomb). Use for README diagrams, system design, hackathon slides and social posts explaining how something works. Only when someone asks for something new or different, in any words, such as "out of the box", unique, artistic, aesthetic, painted, "not boring", "doesn't look like AI", "like I drew it myself", it switches to one of five art styles (felt-tip, notebook, watercolour, Warli, Japanese woodblock).
 ---
 
 # Archy
@@ -25,36 +25,65 @@ The style stays the same; the layout does not. Decide what the reader must see, 
 | Something moving through a real place (ride, delivery, field work) | Scene map: draw the place, pin numbered cards to where each thing happens | `assets/example-scene.png` |
 | Parties taking turns (payments, sign-in, approvals) | Sequence lanes: one lane per party, time left to right | `assets/example-sequence.png` |
 | What the system is made of and how parts connect | Architecture: zones, components, data stores, labelled connectors | `assets/example-architecture.png` |
+| How a whole system works, end to end | Architecture in depth (section 2c): the same, plus numbered steps explained, logos and charts | `assets/example-system.png` |
 | One object passing through ordered stages | Central flow: straight numbered timeline | `assets/example-flow.png` |
 | Very many apps in clusters | Honeycomb map (section 6b) | `assets/example-honeycomb.png` |
 
 - None fits: invent a new shape (state cycle, funnel, layered stack, before and after) in the same style.
 - A series of posts: no two images share a layout. State each choice and its one-line reason before drawing.
-- `scripts/examples.py` shows how all five are built. Borrow the parts, redraw the composition.
+- `scripts/examples.py` and `scripts/examples_system.py` show how they are built. Borrow the parts, redraw the composition.
 
-## 2c. By hand
-Switch to `scripts/hand.py` when the user wants the picture to feel made by a person. Listen for the wish, not the exact word. It arrives misspelt, half-finished, in any language, or as a complaint:
-- A way of making it: drawn, sketch, doodle, scribble, whiteboard, notes, paint, crayon, "like on paper".
-- A feeling: human, warm, cute, fun, aesthetic, artsy, cool, crazy, premium, "surprise me", "next level".
-- A complaint: boring, plain, too corporate, too clean, "looks like AI", "looks like every other diagram".
-- A comparison: a picture they attach, "like Excalidraw", "like a storybook", "like my notebook".
+## 2c. Architecture in depth (the main work)
+When someone asks how a system works, this is the picture to make: the house style, in full detail. Look at `assets/example-system.png` and `scripts/examples_system.py` first.
+- **Every part** that does something, in the zone it belongs to: who starts it, services, data stores, outside partners, the user's device.
+- **Real logos** on every named product, in the box where it works. A plain icon only when there is no product, or no official logo.
+- **Numbered steps** on the arrows, one colour per kind of traffic, with a legend.
+- **Every number explained.** Under the diagram, a card per step: what it is called, what happens, and why. A number, letter or symbol on the picture with no explanation is a mistake.
+- **Small charts inside the diagram**, drawn to scale: file sizes as bars, a queue as filled cells, counts as blocks. Two or more.
+- **One real example** worked through (a 3:30 song, an order, a message) with its sizes and times.
+- **What goes wrong**, and what the system does then.
+- Make the canvas as large as this needs (2000 x 1610 in the example). Section 6's six-step limit is for the flow layout only.
 
-Naming a medium below picks it. A feeling alone means you pick, by the story. A formal request (docs, a spec, a client report) with no such wish keeps the house style. If it could be either, draw by hand and say in one line that a clean version is available. Never ask the user to name a style first.
+## 2d. By hand, only when asked for something new
+The house style is the default, always. Switch to `scripts/hand.py` only when the user asks for a picture that is new, unusual or made by a person. Listen for the wish, not the exact word. It arrives misspelt, half-finished, in any language, or as a complaint:
+- Something new: "out of the box", unique, different, crazy, "surprise me", "never seen before", "next level".
+- A way of making it: painted, felt-tip, doodle, notebook, crayon, "like on paper", "like I drew it myself".
+- A feeling: artistic, aesthetic, artsy, warm, human.
+- A complaint: boring, plain, too corporate, "looks like AI", "looks like every other diagram".
+- A picture they attach in such a style.
 
-Also offer it when the story is mostly numbers. Sections 1 to 3, 5, 9 and 11 still apply. Sections 6, 6b and 8 do not: compose the page freely.
+"Diagram", "architecture", "sketch", "explain this", or a story full of numbers is not such a wish: use the house style, and offer the art version in one line at most. If you are unsure, use the house style.
+
+For a system, the art picture comes in addition to the diagram from section 2c, never in place of it, unless the user says they want only the art. Work out the architecture there first and carry over the same parts, steps, logos and numbers.
+
+Naming a medium below picks it. Otherwise you pick, by the story. Never ask the user to name a style first. Sections 1 to 3, 5, 9 and 11 still apply. Sections 6, 6b and 8 do not: compose the page freely.
 
 | The story wants to | Medium | Reference |
 |---|---|---|
 | Be read fast: a system, a comparison, benchmark results | `marker`: felt-tip on white, hatching, big numbers | `assets/example-hand-marker.png` |
 | Show its working: a sum, a cause, a trade-off, something being learned | `notebook`: squared paper, ballpoint, pencil, highlighter, red-pen notes | `assets/example-hand-notebook.jpg` |
 | Take the reader somewhere: a journey, a place, a cover picture | `wash`: dip pen and watercolour | `assets/example-hand-wash.jpg` |
+| Show who sends what to whom, and when: protocols, queues, handoffs, retries | `warli`: huts are machines, people carry the messages, time runs down the page. `person`, `hut`, `badge`, `border` | `assets/example-hand-warli.jpg` |
+| Show something flowing through a system: streaming, pipelines, CDNs, load | `woodblock`: the river is the data path, storehouses are services, boats are chunks, wave height is an amount. `breaker`, `ribbon`, `bokashi`, `seal` | `assets/example-hand-woodblock.jpg` |
 
-Say which medium and why in one line. Open its reference image and read its function in `scripts/examples_hand.py` before writing yours. One medium per picture. If the user asks for something none of them covers (chalk, blueprint), start from the nearest and pass new colours to `page()`.
+`warli` borrows from the wall paintings of the Warli people of western India. Say so when you deliver, draw everyday scenes, and leave out wedding and deity motifs.
+
+For "surprise me" or "never seen before", choose among the last three. In a series, change medium each time. Say which medium and why in one line. Open its reference image and read its function in `scripts/examples_hand.py` before writing yours. One medium per picture. If the user asks for something none of them covers (chalk, blueprint), start from the nearest and pass new colours to `page()`.
+
+**The diagram comes first, the art second**
+A picture that is only pretty has failed. Before choosing scenery, write the architecture as a list: every part, every arrow, what travels on it, the order, what can fail. Then give each part one job in the scene and keep it.
+- Every object stands for a named part, a message or an amount. If it can be removed and nothing is lost, remove it. A border and one bit of landscape are enough decoration.
+- Real names and logos on the parts, numbered steps in the order things happen, and arrows with a direction and a label.
+- Say on the page what every number and letter means, and explain each step in words below the scene. When messages have numbers, give steps letters.
+- Follow one real request from start to end, with its actual words, sizes and times. Show the step that goes wrong and what the system does then.
+- Include the numbers that drive the design in a small table or chart: sizes, times, counts, limits, and what they add up to.
+- The scene must match how the thing works. A river has one direction, so it suits streaming. If the parts have to be forced into the scene, pick another scene or use `marker`.
+- Test: cover the title. Someone who knows the subject should name the system, and someone who does not should be able to explain it back.
 
 **Find the idea before drawing**
 1. Write the one sentence the reader should repeat to a friend. It becomes the title.
 2. List every real number: from the repo, its benchmarks, its docs, or a measurement you run now. Work out what follows from them (ratio, share, cost per item) and keep the sum.
-3. Ask what the number looks like. 23,863 pages read is a wall of squares. 12,855 km is a sea. 63 in 100 is a block of people. Draw that thing, at the right scale.
+3. Ask what the number looks like. 23,863 pages read is a wall of squares. 12,855 km is a sea. 63 in 100 is a block of people. A 4.2 MB song is 9 boats of 512 kB. Draw that thing, at the right scale.
 4. Put the plain and the surprising side by side in the same units, then show what the better one costs.
 5. Three parts at most, each answering the question the one before it raises.
 
@@ -67,6 +96,8 @@ Say which medium and why in one line. Open its reference image and read its func
 | Growth or a limit | `plot` with its `curve`, two or three points named on the line |
 | A sum | Written out line by line, answer ringed |
 | A distance or duration | A scene with every object at its true position |
+| How much moves from step to step | `ribbon`, width equal to the count at each end |
+| An order of events | Time down the page to one scale, a slanted arrow per message |
 | One result that matters | `stat`: number, meaning, how it was measured |
 
 - Lengths, areas and positions are exact. Only the pen wobbles. A bar too small to see gets a note saying so, never a longer bar.
@@ -76,7 +107,7 @@ Say which medium and why in one line. Open its reference image and read its func
 
 **Make it look like a person drew it**
 - Vary size a lot: one thing huge, notes small. Leave some paper empty.
-- Colour only what the reader should look at. The rest stays in ink.
+- Colour only what the reader should look at. The rest stays in ink. (`woodblock` is the exception: fill the sheet.)
 - Add what a person would: a ring round the answer, an underline, an arrow from a note, a small scene. Two or three per picture, each pointing at something true.
 - Keep logos clean with `logo`; draw around them.
 - Notes sit beside what they explain. Words never cross a line or a box edge.
@@ -118,7 +149,7 @@ Only what the project needs, usually 1 to 4:
 | Footnote | y 988 | caveats |
 
 - (Central flow) The timeline is straight and reads top to bottom. No U-turns, loops or winding routes.
-- At most 6 steps per image. More than that: merge or split into a second diagram.
+- At most 6 steps per flow image. More than that: merge or split into a second diagram.
 - Overview, lifecycle and banner keep the same colours, borders, type and header.
 
 ## 6b. Map layout (many apps)
@@ -152,7 +183,7 @@ Style B, the alternative to the central flow. Suggest it when there are more tha
 | Neutral hatch, panels | #c9c9c9, #eeeeee |
 
 White background. Colour carries meaning; do not add new hues (official logo colours are the exception). Purple or orange only when a diagram truly has a fourth category, such as a human step.
-Type: Space Grotesk bold for titles, Inter for everything else. No handwriting fonts in this style: the art is hand-drawn, the text is clean. Section 2c has its own fonts.
+Type: Space Grotesk bold for titles, Inter for everything else. No handwriting fonts in this style: the art is hand-drawn, the text is clean. Section 2d has its own fonts.
 
 ### Custom fonts and colours
 The palette and type above are defaults. If the user asks for their own, use theirs and keep the roles:
@@ -175,7 +206,7 @@ npm install   # after copying scripts/package.json into the working folder
 pip install playwright==1.63.0 && playwright install chromium
 ```
 Copy `scripts/draw.py` there, write one short script per diagram that does `from draw import *`, places boxes with the zones above, and ends with `render('name')`. It writes SVG and a 2x PNG. Slides use the same size scaled, or width 1600 and height 900 with fewer words.
-For section 2c copy `scripts/hand.py` instead, start with `from hand import *` and `page('marker')`, and end with `save('name')`. It prints words that collide, cross a box edge or leave the page: fix every line, then still look at the image, because it cannot see words crossing arrows. Change `seed` in `page()` for a different hand.
+For section 2d copy `scripts/hand.py` instead, start with `from hand import *` and `page('marker')`, and end with `save('name')`. It prints words that collide, cross a box edge or leave the page: fix every line, then still look at the image, because it cannot see words crossing arrows, shapes or each other's drawings. Change `seed` in `page()` for a different hand.
 Brand colour for a simple-icons logo: pass `color=` with the hex from the package data.
 
 ## 11. Check before delivering

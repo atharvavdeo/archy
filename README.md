@@ -52,13 +52,19 @@ Open your project and ask in plain words:
 
 > Make a 16:9 post showing how sync works.
 
-> Use archy to draw our benchmark results by hand, in marker.
+> Use archy to draw our benchmark results in a style nobody expects.
 
 You get an SVG and a 2x PNG.
 
 ## Gallery
 
 Click any picture to enlarge it.
+
+### The main work: a whole system in one picture
+
+How Spotify gets a song to your ear. Every part has its real logo, every step is numbered and explained, and the sizes are drawn to scale.
+
+[![How a song reaches your ear: the Spotify architecture from the studio file to your headphones, in nine numbered steps](skills/archy/assets/example-system.png)](skills/archy/assets/example-system.png)
 
 ### The story picks the shape
 
@@ -80,19 +86,22 @@ Click any picture to enlarge it.
 
 When none of the five fits, the agent designs a new shape in the same style.
 
-### Or ask for it by hand
+### When you want something new
 
-Say "hand-drawn", "human-like" or "out of the box" and Archy changes pens. It works well for numbers: amounts are drawn to scale, and the source is written at the foot.
+Archy draws in its own style unless you ask for something different. Say "out of the box", "unique" or "not boring" and it changes pens. The parts, steps and numbers stay the same.
 
-**Marker.** Felt-tip on white, for comparisons and results.
+**Watercolour.** For a place or a journey.
 
-![How a database index finds one order, drawn in felt-tip with measured results](skills/archy/assets/example-hand-marker.png)
+![The sea between Mumbai and four servers, painted in watercolour with cities at their true distance](skills/archy/assets/example-hand-wash.jpg)
 
 | | |
 |:---:|:---:|
-| [![Notebook style](skills/archy/assets/example-hand-notebook.jpg)](skills/archy/assets/example-hand-notebook.jpg)<br>**Notebook**: shows its working | [![Watercolour style](skills/archy/assets/example-hand-wash.jpg)](skills/archy/assets/example-hand-wash.jpg)<br>**Watercolour**: a place or a journey |
+| [![Woodblock style](skills/archy/assets/example-hand-woodblock.jpg)](skills/archy/assets/example-hand-woodblock.jpg)<br>**Woodblock**: how Spotify streams a song | [![Warli style](skills/archy/assets/example-hand-warli.jpg)](skills/archy/assets/example-hand-warli.jpg)<br>**Warli**: TCP and UDP lose one packet |
+| [![Marker style](skills/archy/assets/example-hand-marker.png)](skills/archy/assets/example-hand-marker.png)<br>**Marker**: comparisons and results | [![Notebook style](skills/archy/assets/example-hand-notebook.jpg)](skills/archy/assets/example-hand-notebook.jpg)<br>**Notebook**: shows its working |
 
-<sub>The Google Drive, Razorpay and Webex diagrams are unofficial explainers made from public sources. Archy is not affiliated with those companies, and their logos belong to them. ZipCab and ShopMint are invented.</sub>
+<sub>The Warli style is inspired by the wall paintings of the Warli people of western India.</sub>
+
+<sub>The Spotify, Google Drive, Razorpay and Webex diagrams are unofficial explainers made from public sources. Archy is not affiliated with those companies, and their logos belong to them. ZipCab and ShopMint are invented.</sub>
 
 ### One project, four different pictures
 

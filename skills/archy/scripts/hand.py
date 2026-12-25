@@ -1,4 +1,4 @@
-"""Human drawing engine: three media (marker, notebook, wash), pressure strokes, real hatching and data parts.
+"""Human drawing engine: five media (marker, notebook, wash, warli, woodblock), pressure strokes, real hatching and data parts.
 
     from hand import *
     page('notebook', 1600, 1000)       # pick the medium, clear the sheet
@@ -9,7 +9,7 @@
 Colours are names from the medium's palette ('ink', 'soft', 'blue', 'red', 'green', 'yellow', 'violet', 'orange', 'grey')
 or any hex value. Shapes are lists of points, so everything can be hatched, scribbled or washed.
 """
-import base64, json, math, os, random
+import base64, json, math, os, random, re
 from playwright.sync_api import sync_playwright
 
 FONTS = {  # name: (npm package, file, weight range)
@@ -18,6 +18,9 @@ FONTS = {  # name: (npm package, file, weight range)
     'Covered': ('@fontsource/covered-by-your-grace', 'covered-by-your-grace-latin-400-normal', '400'),
     'Architect': ('@fontsource/architects-daughter', 'architects-daughter-latin-400-normal', '400'),
     'Apple': ('@fontsource/homemade-apple', 'homemade-apple-latin-400-normal', '400'),
+    'Chelsea': ('@fontsource/chelsea-market', 'chelsea-market-latin-400-normal', '400'),
+    'Boku': ('@fontsource/yuji-boku', 'yuji-boku-latin-400-normal', '400'),
+    'Syuku': ('@fontsource/yuji-syuku', 'yuji-syuku-latin-400-normal', '400'),
 }
 MEDIA = {
     # Felt-tip pens on white paper. Loud, quick to read. The default.
@@ -29,14 +32,20 @@ MEDIA = {
     # Dip pen and watercolour on cotton paper. For a place, a journey or a cover picture.
     'wash': dict(paper='#fcf9f2', body='Architect', head='Apple', scale=.94, line=1.8, wob=1.7, press=.6,
         ink='#2b2a33', soft='#6d675f', blue='#3f7fae', red='#c8492f', green='#5c8f62', yellow='#e6b23c', violet='#75629c', orange='#d9813a', grey='#9aa0a3'),
+    # White rice paste on red earth, after the wall paintings of the Warli people of western India. For many people doing something together.
+    'warli': dict(paper='#8c3b22', body='Chelsea', head='Chelsea', scale=.96, line=2.6, wob=1.2, press=.45, how='hatch',
+        ink='#fbf0dd', soft='#ecc9ac', blue='#fbf0dd', red='#ff9d7a', green='#fbf0dd', yellow='#f4c266', violet='#ecc9ac', orange='#f4c266', grey='#c98a66'),
+    # Carved key lines and flat inks pressed on paper, after Japanese ukiyo-e prints. For force, size and danger.
+    'woodblock': dict(paper='#efe3c8', body='Syuku', head='Boku', scale=1, line=2.4, wob=1, press=.55, how='ink',
+        ink='#1c2438', soft='#5b5a55', blue='#1f4a7c', red='#b8352a', green='#5e7f5a', yellow='#dfb25a', violet='#6f5c7e', orange='#d9824a', grey='#a9b3ae'),
 }
-S, T, _W, _BOX = [], {}, {}, []
+S, T, _W, _BOX, _LOGO = [], {}, {}, [], []
 _size = [1600, 1000]
 
 
 def page(medium='marker', w=1600, h=1000, seed=7, **colours):
     """Start a sheet. Extra keyword arguments replace palette entries, for brand colours: page('marker', blue='#0f8a7a')."""
-    S.clear(); _BOX.clear(); T.clear(); T.update(MEDIA[medium], medium=medium, **colours); random.seed(seed); _size[:] = [w, h]
+    S.clear(); _BOX.clear(); _LOGO.clear(); T.clear(); T.update(MEDIA[medium], medium=medium, **colours); random.seed(seed); _size[:] = [w, h]
     _measure()
     if medium == 'notebook':
         for x in range(26, w, 26): S.append(f'<path d="M{x} 0V{h}" stroke="#bfd0e6" stroke-width=".9" opacity=".55"/>')
@@ -168,11 +177,13 @@ def wash(pts, c='blue', op=.5, bleed=9, layers=5, edge=True):
 
 
 def fill(pts, c, how=None):
-    """Colour a shape in the medium's own way, or name one: 'hatch', 'cross', 'felt', 'wash', 'flat'."""
-    how = how or {'marker': 'hatch', 'notebook': 'hatch', 'wash': 'wash'}[T['medium']]
+    """Colour a shape in the medium's own way, or name one: 'hatch', 'cross', 'felt', 'wash', 'ink', 'flat'."""
+    how = how or T.get('how', 'wash' if T['medium'] == 'wash' else 'hatch')
+    if T['medium'] == 'warli' and how in ('felt', 'wash'): how = 'cross'  # see-through paint does not show on dark earth
     if how == 'flat': S.append(f'<path d="{_d(pts, True)}" fill="{col(c)}"/>')
     elif how == 'wash': wash(pts, c)
     elif how == 'felt': felt(pts, c)
+    elif how == 'ink': press(pts, c)
     else: hatch(pts, c, 8 if T['medium'] == 'marker' else 5.5, cross=how == 'cross')
 
 
@@ -196,7 +207,7 @@ def ring(cx, cy, rx, ry=None, c='red', w=None): pen(oval(cx, cy, rx, ry, 1.12), 
 
 def badge(x, y, n, c='blue', r=18):
     p = oval(x, y, r, start=0); S.append(f'<path d="{_d(p, True)}" fill="{col(c)}"/>'); outline(oval(x, y, r + 1), 'ink' if T['medium'] == 'marker' else c, 1.4, False)
-    write(x, y + r * .4, n, r * 1.15, '#ffffff', anchor='middle', bold=True, tilt=0)
+    write(x, y + r * .4, n, r * 1.15, T['paper'] if T['medium'] == 'warli' else '#ffffff', anchor='middle', bold=True, tilt=0)
 
 
 def arrow(pts, c='ink', w=None, head=13, both=False, dash=None, curve=True):
@@ -314,9 +325,114 @@ def key(x, y, items, sz=18):
 
 
 def logo(file, x, y, size=34, color=None):
-    """An official logo, left exactly as it is."""
-    svg = open(file).read(); svg = svg.replace('<svg ', f'<svg fill="{color}" ', 1) if color else svg
-    S.append(f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}"/>')
+    """An official logo or a plain icon, shape untouched, on top of the drawing. color tints it."""
+    svg = open(file).read(); svg = svg.replace('currentColor', color) if color and 'currentColor' in svg else svg.replace('<svg ', f'<svg fill="{color}" ', 1) if color else svg
+    _LOGO.append(f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}"/>')
+
+
+# ---------------------------------------------------------------- warli: figures from triangles, circles and lines
+def turned(pts, x, y, deg, flip=False):
+    a = math.radians(deg); k = -1 if flip else 1
+    return [(x + p * k * math.cos(a) - q * math.sin(a), y + p * k * math.sin(a) + q * math.cos(a)) for p, q in pts]
+
+
+def person(x, y, h=60, pose='stand', c='ink', turn=0, flip=False, carry=None):
+    """Two triangles and a circle, feet at x, y. pose: stand, walk, dance (hands out to the next person), lift, work, fallen.
+    carry: 'pot' or 'basket' on the head. turn tilts the whole figure, for people on a circle."""
+    if pose == 'fallen': turn, pose = turn + 82, 'stand'
+    k = random.uniform(.96, 1.04) * h; g = lambda *p: turned([(a * k, b * k) for a, b in p], x, y, turn, flip); w = max(1.5, h * .036)
+    legs = {'walk': ((-.17, 0), (.2, 0)), 'dance': ((-.13, 0), (.17, -.05))}.get(pose, ((-.09, 0), (.1, 0)))
+    for i, f in enumerate(legs): pen(g((0, -.36), ((f[0] * .8 + (.05 if pose != 'stand' else 0)), -.19), f, (f[0] + .06, f[1])), c, w, .3)
+    arms = {'stand': ((-.24, -.5), (.24, -.5)), 'walk': ((-.22, -.52), (.25, -.6)), 'dance': ((-.36, -.5), (.36, -.5)), 'lift': ((-.13, -1.1), (.13, -1.1)), 'work': ((.36, -.6), (.38, -.52))}[pose]
+    for i, a in enumerate(arms): s = -.17 if i == 0 else .17; pen(g((s, -.79), ((s + a[0]) / 2 + (.07 if a[0] > 0 else -.07), (-.79 + a[1]) / 2 + .02), a), c, w, .3)
+    for tri in (((-.18, -.8), (.18, -.8), (0, -.54)), ((0, -.6), (.15, -.34), (-.15, -.34))): S.append(f'<path d="M{"L".join(f"{a:.1f} {b:.1f}" for a, b in g(*tri))}Z" fill="{col(c)}" stroke="{col(c)}" stroke-width="1" stroke-linejoin="round"/>')
+    hx, hy = g((0, -.92))[0]; pen(g((0, -.8), (0, -.9)), c, w, 0); S.append(f'<path d="{_d(oval(hx, hy, k * .078), True)}" fill="{col(c)}"/>'); bun = g((-.09, -.96))[0]; S.append(f'<circle cx="{bun[0]:.1f}" cy="{bun[1]:.1f}" r="{k * .035:.1f}" fill="{col(c)}"/>')
+    if carry:
+        p = g(*[(a, b - 1.02) for a, b in (((-.07, 0), (-.14, -.1), (-.07, -.2), (.07, -.2), (.14, -.1), (.07, 0)) if carry == 'pot' else ((-.12, 0), (-.18, -.14), (.18, -.14), (.12, 0)))]); S.append(f'<path d="{_d(p, True)}" fill="{col(c)}"/>')
+
+
+def spiral(cx, cy, n, r=60, gap=62, step=34, start=0):
+    """n places evenly spaced along a spiral, from the middle out: (x, y, angle of the outward direction)."""
+    out, a = [], 0
+    for _ in range(n): R = r + gap * a / math.tau; b = a + math.radians(start); out.append((cx + R * math.cos(b), cy + R * math.sin(b), math.degrees(b))); a += step / R
+    return out
+
+
+def hut(x, y, w=120, h=70, c='ink'):
+    """Mud hut standing on y: thatched roof, woven wall, open door."""
+    pen([(x, y), (x, y - h)], c); pen([(x + w, y), (x + w, y - h)], c); pen([(x - 8, y), (x + w + 8, y)], c); roof = [(x - 20, y - h), (x + w / 2, y - h * 1.95), (x + w + 20, y - h)]; hatch(roof, c, 6, 62, 1.7); outline(roof, c, None, False)
+    d = w * .32; hatch(rect(x + 5, y - h + 5, (w - d) / 2 - 8, h - 8, 1), c, 6, 45, 1.3, True); hatch(rect(x + (w + d) / 2 + 3, y - h + 5, (w - d) / 2 - 8, h - 8, 1), c, 6, 45, 1.3, True); pen([(x + (w - d) / 2, y), (x + (w - d) / 2, y - h * .72), (x + (w + d) / 2, y - h * .72), (x + (w + d) / 2, y)], c)
+
+
+def tree(x, y, h=150, c='ink', spread=.42):
+    """Feathered tree: every branch carries short leaf strokes on both sides."""
+    pen(smooth([(x, y), (x + rnd(3), y - h * .5), (x, y - h)]), c, 3.6)
+    for i in range(11):
+        s = -1 if i % 2 else 1; b = y - h * (.3 + .068 * i); L = h * spread * (1 - .06 * i); tip = (x + s * L, b - L * .62); p = _even(smooth([(x, b), (x + s * L * .5, b - L * .2), tip]), 7); pen(p, c, 1.7, .4)
+        for q, (u, v) in enumerate(p[2:]): e = 9 * (1 - q / len(p) * .4); pen([(u, v), (u - s * 1, v - e)], c, 1.5, 0); pen([(u, v), (u + s * e * .8, v + e * .55)], c, 1.5, 0)
+
+
+def sun(x, y, r=40, c='ink'):
+    for q in (r, r * .72, r * .4): pen(oval(x, y, q, None, 1.04), c, 2)
+    for i in range(28): a = math.tau * i / 28; pen([(x + r * 1.12 * math.cos(a), y + r * 1.12 * math.sin(a)), (x + r * (1.42 if i % 2 else 1.28) * math.cos(a), y + r * (1.42 if i % 2 else 1.28) * math.sin(a))], c, 2, 0)
+
+
+def border(m=22, size=20, c='ink'):
+    """Rows of painted triangles between two lines, round the whole sheet."""
+    w, h = _size
+    for q in (m, m + size + 7): outline(rect(q, q, w - 2 * q, h - 2 * q, 1), c, 1.8, False)
+    def row(L, f):
+        n = round(L / size); z = L / n; S.append(f'<path d="{"".join("M" + "L".join("%.1f %.1f" % f(a, b) for a, b in ((i * z + 2, 0), (i * z + z - 2 + rnd(1), 0), (i * z + z / 2 + rnd(1.5), size - 4))) + "Z" for i in range(n))}" fill="{col(c)}"/>')
+    a = m + size + 7; row(w - 2 * a, lambda p, q: (a + p, a - 3 - q)); row(w - 2 * a, lambda p, q: (a + p, h - a + 3 + q)); row(h - 2 * a, lambda p, q: (a - 3 - q, a + p)); row(h - 2 * a, lambda p, q: (w - a + 3 + q, a + p))
+
+
+# ---------------------------------------------------------------- woodblock: flat inks, graded skies, carved waves
+def press(pts, c='blue', off=(1.6, 1.2)):
+    """Flat ink that sits a hair off its line, as a second block does."""
+    S.append(f'<path d="{_d([(x + off[0], y + off[1]) for x, y in pts], True)}" fill="{col(c)}"/>')
+
+
+def bokashi(x, y, w, h, c='blue', up=False, op=1):
+    """Ink wiped thinner across the block: strong at the top, or at the bottom with up=True."""
+    i = f'g{len(S)}'; a, b = (0, 1) if up else (1, 0); S.append(f'<linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col(c)}" stop-opacity="{a * op}"/><stop offset=".45" stop-color="{col(c)}" stop-opacity="{.45 * op}"/><stop offset="1" stop-color="{col(c)}" stop-opacity="{b * op}"/></linearGradient><rect x="{x - 20}" y="{y}" width="{w + 40}" height="{h}" fill="url(#{i})"/>')
+
+
+def breaker(x, y, h, w=None, c='blue', pale='#8fb3c4', foam='#fbf6e8', bands=9):
+    """A curling wave with claws of foam. It stands on y and its crest is exactly h higher. Returns the tip of the lip."""
+    w = w or h * 1.45; at = lambda P: [(x + a * w, y - b * h) for a, b in P]
+    back = _even(smooth(at([(0, 0), (.16, .13), (.3, .4), (.42, .76), (.56, .965), (.7, .99), (.84, .9), (.93, .72)])), max(3, h / 60)); under = _even(smooth(at([(1.12, 0), (.86, .05), (.69, .2), (.62, .42), (.65, .62), (.74, .74), (.84, .76), (.93, .72)])), max(3, h / 60))
+    pick = lambda P, s: P[min(len(P) - 1, int(s * (len(P) - 1)))]
+    mid = lambda t, s: tuple(a * (1 - t) + b * t for a, b in zip(pick(back, s), pick(under, s))); n = 60; rib = lambda t: [mid(t, s / n) for s in range(n + 1)]
+    if h < 40: press(back + under[::-1], c, (0, 0)); pen(back, 'ink', 1.8, .2); pen(under, 'ink', 1.4, .2); pen(back[len(back) // 2:], foam, 4, .2); return back[-1]
+    S.append(f'<path d="{_d(back + under[::-1], True)}" fill="{col(c)}"/>')
+    for i in range(1, bands):
+        a, b = i / bands, (i + (.5 if i % 2 else .28)) / bands; S.append(f'<path d="{_d(rib(a) + rib(b)[::-1], True)}" fill="{pale if i % 2 else foam}"/>')
+    pen(back, 'ink', 1.2 + h / 170, .5); pen(under, 'ink', 1.2 + h / 170, .5)
+    # foam: scalloped cap along the crest, then hooked claws reaching off the lip
+    cap = back[int(len(back) * .5):]; z = h * .034; blobs = [p for i, p in enumerate(_even(cap, z * 1.1))]
+    for grow, k in ((z * .24, 'ink'), (0, foam)):
+        for i, (a, b) in enumerate(blobs): r = z * (.75 + .5 * ((i * 7) % 5) / 5) * (.55 + .8 * i / len(blobs)) + grow; S.append(f'<circle cx="{a:.1f}" cy="{b + z * .95:.1f}" r="{r:.1f}" fill="{col(k)}"/>')
+    lip = _even(under[int(len(under) * .7):] + back[::-1][:int(len(back) * .13)], z * 1.7)
+    for i, (a, b) in enumerate(lip):
+        L = z * random.uniform(2, 3.4); t = math.radians(random.uniform(62, 100) - i * 34 / len(lip)); q = smooth([(a, b), (a + math.cos(t) * L * .5, b + math.sin(t) * L * .45), (a + math.cos(t - .5) * L, b + math.sin(t - .25) * L), (a + math.cos(t - 1) * L * 1.05, b + math.sin(t - .85) * L * 1.0)], 6); pen(q, 'ink', z * .95, .2); pen(q, foam, z * .62, .2)
+    for _ in range(int(h / 14)): a, b = random.choice(cap); u, v = a + random.uniform(-.02, .2) * w, b + random.uniform(-.1, .24) * h; r = random.uniform(1.4, 3.6); S.append(f'<circle cx="{u:.1f}" cy="{v:.1f}" r="{r:.1f}" fill="{foam}" stroke="{col("ink")}" stroke-width=".7"/>')
+    return back[-1]
+
+
+def seal(x, y, rows, c='red', sz=20):
+    """Red title block with paper-coloured words, one per row."""
+    w = max(width(r, sz) for r in rows) + 26; h = len(rows) * sz * 1.3 + 18; press(rect(x, y, w, h, 3), c); outline(rect(x, y, w, h, 3), 'ink', 1.8, False)
+    for i, r in enumerate(rows): write(x + w / 2, y + 8 + sz * (1 + i * 1.3), r, sz, T['paper'], anchor='middle', tilt=0)
+    return w, h
+
+
+def ribbon(pts, w1, w2=None, c='blue'):
+    """A band along a curve, w1 wide at the start and w2 at the end. Widths are exact, so a root, river or pipe can show how much flows."""
+    p = smooth(pts, 16); n = len(p); w2 = w1 if w2 is None else w2; L, R = [], []
+    for i, (x, y) in enumerate(p):
+        a, b = p[max(0, i - 1)], p[min(n - 1, i + 1)]; m = math.dist(a, b) or 1; t = i / (n - 1); h = (w1 + (w2 - w1) * t) / 2; nx, ny = -(b[1] - a[1]) / m * h, (b[0] - a[0]) / m * h; L.append((x + nx, y + ny)); R.append((x - nx, y - ny))
+    q = L + R[::-1]
+    fill(q, c); pen(L, 'ink'); pen(R, 'ink')
 
 
 # ---------------------------------------------------------------- output
@@ -331,9 +447,15 @@ def save(name):
     w, h = _size; grainy = T['medium'] != 'marker'
     defs = '''<filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.05"/><feComposite in="SourceGraphic" operator="in"/></filter>
 <filter id="water" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 1.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
-<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .22 -.055"/></filter>'''
-    tooth = f'<rect width="{w}" height="{h}" filter="url(#paper)"/>' if grainy else ''
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style>{_faces({T["head"], T["body"]})}</style><defs>{defs}</defs><rect width="{w}" height="{h}" fill="{T["paper"]}"/>{tooth}{"".join(S)}</svg>'
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .22 -.055"/></filter>
+<filter id="mud" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="6" seed="5"/><feColorMatrix values="0 0 0 0 .16 0 0 0 0 .04 0 0 0 0 .01 0 0 0 1.5 -.56"/></filter>
+<filter id="paste" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.6"/><feComposite in="d" operator="in"/></filter>
+<filter id="block" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".004 .16" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.68"/><feComposite in="d" operator="in"/></filter>'''
+    tooth = f'<rect width="{w}" height="{h}" filter="url(#{"mud" if T["medium"] == "warli" else "paper"})"/>' if grainy else ''
+    whole = {'warli': 'paste', 'woodblock': 'block'}.get(T['medium']); small = [q for q in S if whole and q.startswith('<text') and float(re.search(r'font-size="([\d.]+)', q)[1]) < 34]; art = ''.join(q for q in S if q not in set(small)); art = f'<g filter="url(#{whole})">{art}</g>' if whole else art
+    art += ''.join(small)  # small words stay crisp: worn ink is for big shapes
+    art += ''.join(_LOGO)
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style>{_faces({T["head"], T["body"]})}</style><defs>{defs}</defs><rect width="{w}" height="{h}" fill="{T["paper"]}"/>{tooth}{art}</svg>'
     open(name + '.svg', 'w').write(svg)
     with sync_playwright() as p:
         b = p.chromium.launch(); g = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=2); g.set_content('<style>body{margin:0}</style>' + svg); g.evaluate('document.fonts.ready'); g.screenshot(path=name + '.png')
