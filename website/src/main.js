@@ -104,16 +104,24 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   ride.fromTo('.hero-copy', { scale: 1, autoAlpha: 1 }, { scale: 2.3, autoAlpha: 0, duration: 0.12, ease: 'power1.in', immediateRender: false }, 0.004).to('.side', { autoAlpha: 0, duration: 0.05 }, 0.004).to('.dock', { y: 260, autoAlpha: 0, duration: 0.09, ease: 'power1.in' }, 0.01);
   $$('.fly p').forEach((p, i) => { const t = 0.1 + i * 0.215; ride.fromTo(p, { scale: 0.08, opacity: 0 }, { scale: 0.92, opacity: 1, duration: 0.09, ease: 'power2.out' }, t).to(p, { scale: 1.08, duration: 0.09 }, t + 0.09).to(p, { scale: 7, duration: 0.07, ease: 'power2.in' }, t + 0.18).to(p, { opacity: 0, duration: 0.045 }, t + 0.197); });
   ride.to({}, { duration: 0.001 }, 0.999);
-  // Painted worlds. Times are in screen heights scrolled: slide in, wander through the scene, let the diagram rise out of it, then the next world covers this one.
-  $$('.world').forEach((w, i, all) => {
-    const q = gsap.utils.selector(w), len = i < all.length - 1 ? 4.8 : 4, free = len - (i < all.length - 1 ? 1 : 0), card = q('.card')[0], stage = q('.stage')[0];
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true, onToggle: (s) => stage.classList.toggle('off', !s.isActive && s.progress === 0) } });
-    q('.ly').forEach((l, k) => { tl.fromTo(l, { x: 0 }, { x: () => innerWidth - l.offsetWidth, duration: len }, 0).fromTo(l, { y: () => innerHeight * 0.09 * k }, { y: 0, duration: 1.05, ease: 'power1.out' }, 0); });
-    tl.fromTo(q('.title'), { y: () => innerHeight * 0.5 }, { y: 0, duration: 1.15, ease: 'power1.out' }, 0).to(q('.title'), { y: () => -innerHeight * 0.75, duration: 1.3, ease: 'power1.in' }, 1.6);
-    tl.to(q('.ly4'), { y: () => innerHeight * 0.34, duration: 0.8, ease: 'power1.in' }, 1.75);
-    tl.fromTo(card, { y: () => innerHeight * 1.08, rotation: i % 2 ? -3 : 3 }, { y: () => { const h = card.offsetHeight, v = innerHeight; return h > v * 0.88 ? v * 0.94 - h : (v - h) / 2; }, duration: free - 1.65 }, 1.55).to(card, { rotation: 0, duration: 0.8 }, 1.55);
-    if (free < len) tl.to(q('.scene'), { y: () => -innerHeight * 0.16, scale: 0.94, duration: 1 }, free); else tl.to({}, { duration: 0.001 }, len - 0.001);
+  // Three styles over one pinned screen. Times are in screen heights scrolled: each slides in from its own side while its diagram,
+  // cut into strips, follows from the same side at different speeds and locks together. Then it is read, and the next one covers it.
+  const worlds = $$('.world'), step = 2.45, locks = [], away = { left: () => ({ x: -innerWidth - 40, y: 0 }), right: () => ({ x: innerWidth + 40, y: 0 }), top: () => ({ x: 0, y: -innerHeight - 40 }) };
+  const tour = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: () => locks.forEach((f) => f()), scrollTrigger: { trigger: '.worlds', start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } });
+  worlds.forEach((w, i) => {
+    const from = away[w.dataset.from], side = w.dataset.from === 'top', card = w.querySelector('.card'), whole = card.querySelector('img'), cuts = [0, ...w.dataset.cuts.split(' ').map(Number), 100], n = cuts.length - 1, t = 0.3 + i * step, small = innerWidth < 901;
+    const bits = cuts.slice(1).map((c, k) => { const b = whole.cloneNode(); b.className = 'bit'; b.alt = ''; b.style.clipPath = `inset(${cuts[k]}% 0 ${100 - c}% 0)`; card.append(b); return b; });
+    tour.fromTo(w, { x: () => from().x, y: () => from().y }, { x: 0, y: 0, duration: 1, ease: 'power1.out' }, t);
+    tour.fromTo(w.querySelector('.title'), { x: () => from().x * 0.05, y: () => from().y * 0.08, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, t + 1);
+    bits.forEach((b, k) => { const far = 0.35 + 0.4 * (side ? n - 1 - k : k); tour.fromTo(b, { x: () => from().x * far, y: () => from().y * far }, { x: 0, y: 0, duration: 1.4, ease: 'power2.out' }, t); });
+    // Too tall for the screen: move up through it while it is read.
+    const over = () => Math.max(0, small ? card.offsetTop + card.offsetHeight + 24 - innerHeight : card.offsetHeight + 48 - innerHeight);
+    tour.fromTo(small ? w.querySelector('.in') : card, { y: () => (small ? 0 : over() / 2) }, { y: () => (small ? -over() : -over() / 2), duration: 0.9 }, t + 1.35);
+    const next = worlds[i + 1]; if (next) { const o = away[next.dataset.from]; tour.fromTo(w.querySelector('.in'), { x: 0 }, { x: () => o().x * -0.16, duration: 1, immediateRender: false }, t + step); }
+    const lock = () => card.classList.toggle('apart', tour.time() < t + 1.4); lock(); locks.push(lock);
   });
+  tour.to({}, { duration: 0.3 });
+  ScrollTrigger.create({ trigger: '.worlds', start: 'top 250%', once: true, onEnter: () => $$('.worlds img').forEach((m) => { m.loading = 'eager'; }) });
   $$('.pair figure').forEach((f, i) => gsap.fromTo(f, { y: 60 + i * 110 }, { y: i * -30, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom 40%', scrub: 0.4 } }));
   ScrollTrigger.create({ trigger: '.foot-stage', start: 'top 85%', end: 'top 25%', onUpdate: (s) => { crowds.footer.mood = s.progress * 1.1; } });
   gsap.from('.foot-word', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: '.foot-stage', start: 'top bottom', end: 'bottom bottom', scrub: true } });
