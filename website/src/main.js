@@ -104,7 +104,17 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   ride.fromTo('.hero-copy', { scale: 1, autoAlpha: 1 }, { scale: 2.3, autoAlpha: 0, duration: 0.12, ease: 'power1.in', immediateRender: false }, 0.004).to('.side', { autoAlpha: 0, duration: 0.05 }, 0.004).to('.dock', { y: 260, autoAlpha: 0, duration: 0.09, ease: 'power1.in' }, 0.01);
   $$('.fly p').forEach((p, i) => { const t = 0.1 + i * 0.215; ride.fromTo(p, { scale: 0.08, opacity: 0 }, { scale: 0.92, opacity: 1, duration: 0.09, ease: 'power2.out' }, t).to(p, { scale: 1.08, duration: 0.09 }, t + 0.09).to(p, { scale: 7, duration: 0.07, ease: 'power2.in' }, t + 0.18).to(p, { opacity: 0, duration: 0.045 }, t + 0.197); });
   ride.to({}, { duration: 0.001 }, 0.999);
-  $$('.panel').forEach((p) => { gsap.from(p.querySelector('.zoom'), { yPercent: 14, rotation: 2.5, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'top top', scrub: true } }); });
+  // Painted worlds. Times are in screen heights scrolled: slide in, wander through the scene, let the diagram rise out of it, then the next world covers this one.
+  $$('.world').forEach((w, i, all) => {
+    const q = gsap.utils.selector(w), len = i < all.length - 1 ? 4.8 : 4, free = len - (i < all.length - 1 ? 1 : 0), card = q('.card')[0], stage = q('.stage')[0];
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true, onToggle: (s) => stage.classList.toggle('off', !s.isActive && s.progress === 0) } });
+    q('.ly').forEach((l, k) => { tl.fromTo(l, { x: 0 }, { x: () => innerWidth - l.offsetWidth, duration: len }, 0).fromTo(l, { y: () => innerHeight * 0.09 * k }, { y: 0, duration: 1.05, ease: 'power1.out' }, 0); });
+    tl.fromTo(q('.title'), { y: () => innerHeight * 0.5 }, { y: 0, duration: 1.15, ease: 'power1.out' }, 0).to(q('.title'), { y: () => -innerHeight * 0.75, duration: 1.3, ease: 'power1.in' }, 1.6);
+    tl.to(q('.ly4'), { y: () => innerHeight * 0.34, duration: 0.8, ease: 'power1.in' }, 1.75);
+    tl.fromTo(card, { y: () => innerHeight * 1.08, rotation: i % 2 ? -3 : 3 }, { y: () => { const h = card.offsetHeight, v = innerHeight; return h > v * 0.88 ? v * 0.94 - h : (v - h) / 2; }, duration: free - 1.65 }, 1.55).to(card, { rotation: 0, duration: 0.8 }, 1.55);
+    if (free < len) tl.to(q('.scene'), { y: () => -innerHeight * 0.16, scale: 0.94, duration: 1 }, free); else tl.to({}, { duration: 0.001 }, len - 0.001);
+  });
+  $$('.pair figure').forEach((f, i) => gsap.fromTo(f, { y: 60 + i * 110 }, { y: i * -30, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom 40%', scrub: 0.4 } }));
   ScrollTrigger.create({ trigger: '.foot-stage', start: 'top 85%', end: 'top 25%', onUpdate: (s) => { crowds.footer.mood = s.progress * 1.1; } });
   gsap.from('.foot-word', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: '.foot-stage', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   gsap.fromTo('#spineDot', { top: '0%' }, { top: '100%', ease: 'none', scrollTrigger: { trigger: '.flow', start: 'top 62%', end: 'bottom 62%', scrub: 0.3 } });
@@ -119,11 +129,12 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 if (still) { /* the final frame of each small drawing is already in place */ }
 mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
   gsap.set(figs.slice(1), { clipPath: 'inset(0 0 0 100%)' });
-  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.shapes-pin', start: 'top top', end: '+=360%', pin: true, scrub: 0.35, anticipatePin: 1, onUpdate: (s) => { const p = s.progress * 5, a = Math.min(4, Math.floor(p)); items.forEach((b, i) => { b.classList.toggle('on', i === a); b.style.setProperty('--p', Math.max(0, Math.min(1, p - i))); }); } } });
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.shapes-pin', refreshPriority: 1, start: 'top top', end: '+=360%', pin: true, scrub: 0.35, anticipatePin: 1, onUpdate: (s) => { const p = s.progress * 5, a = Math.min(4, Math.floor(p)); items.forEach((b, i) => { b.classList.toggle('on', i === a); b.style.setProperty('--p', Math.max(0, Math.min(1, p - i))); }); } } });
   figs.slice(1).forEach((f, i) => tl.to(f, { clipPath: 'inset(0 0 0 0%)', duration: 0.42 }, i + 0.72)); tl.to({}, { duration: 0.86 }, 4.14); items[0].classList.add('on');
   items.forEach((b, i) => { b.onclick = () => { const s = tl.scrollTrigger, y = s.start + ((i + 0.4) / 5) * (s.end - s.start); lenis ? lenis.scrollTo(y) : scrollTo(0, y); }; });
   const cards = $$('#fan figure'), X = [-58, -20, 20, 58], R = [-5, -1.6, 1.8, 5], Y = [6, 0, 1, 8];
   cards.forEach((c, i) => { gsap.fromTo(c, { xPercent: 0, rotation: (i - 1.5) * 1.5, yPercent: 12 }, { xPercent: X[i], rotation: R[i], yPercent: Y[i], ease: 'none', scrollTrigger: { trigger: '.fan', start: 'top 88%', end: 'top 22%', scrub: 0.5 } });
     c.onpointerenter = () => { gsap.set(cards, { zIndex: 0 }); gsap.set(c, { zIndex: 2 }); gsap.to(c, { scale: 1.13, duration: 0.5, ease: 'power3.out' }); }; c.onpointerleave = () => gsap.to(c, { scale: 1, duration: 0.5, ease: 'power3.out' }); });
 });
-document.fonts?.ready.then(() => ScrollTrigger.refresh());
+// The pinned section adds height to the page, so everything below it is measured after it.
+ScrollTrigger.sort(); ScrollTrigger.refresh(); document.fonts?.ready.then(() => ScrollTrigger.refresh());

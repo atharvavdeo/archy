@@ -8,9 +8,9 @@ Claude Code plugin: `/plugin marketplace add atharvavdeo/archy`, then `/plugin i
 Example request: "Use archy to draw how this repo works, for the README."
 Requirements: an agent that can run shell commands, Python 3 and Node.js. Setup needs a network connection.
 
-Layouts: numbered flow (one thing passes through stages), sequence lanes (parties take turns), scene map (something moves through a place), architecture (what a system is made of), honeycomb (very many apps). When none fits, the agent designs a new shape.
+Layouts: numbered flow (one thing passes through stages), sequence lanes (parties take turns), scene map (something moves through a place), architecture (what a system is made of, with real logos, numbered steps explained in words, and small charts to scale), honeycomb (very many apps). When none fits, the agent designs a new shape.
 
-Hand-drawn styles: marker (felt-tip, for comparisons and results), notebook (squared paper with the working shown), watercolour (a place or a journey). Ask for a "hand-drawn", "human-like" or "out of the box" diagram. Numbers are drawn to scale with their source at the foot.
+Art styles, used only when someone asks for something new: marker (felt-tip, for comparisons and results), notebook (squared paper with the working shown), watercolour (a place or a journey), Warli-inspired figures (protocols and handoffs, such as TCP and UDP), Japanese woodblock (things that flow, such as music streaming). Ask for something "out of the box", "unique" or "not boring". Numbers are drawn to scale with their source at the foot.
 
 Limits: the agent checks claims against the code, but it can still be wrong, so review a diagram before publishing. For text diagrams kept beside code, Mermaid is a better fit. For drawing by hand or with others, use Excalidraw.
 
