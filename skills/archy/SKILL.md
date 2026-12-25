@@ -1,6 +1,6 @@
 ---
 name: archy
-description: Turns an app, repo or product into hand-drawn explainer diagrams with clean type and real logos, choosing the layout from the story (scene map, sequence lanes, architecture, numbered flow, honeycomb). Use for README diagrams, hackathon slides and social posts explaining how something works.
+description: Turns an app, repo or product into hand-drawn explainer diagrams with clean type and real logos, choosing the layout from the story (scene map, sequence lanes, architecture, numbered flow, honeycomb). Also draws by hand in felt-tip, notebook or watercolour, and turns benchmarks and dull numbers into pictures. Use for README diagrams, hackathon slides and social posts explaining how something works, and whenever someone wants a picture that feels human, in any words, such as hand-drawn, human-like, doodle, sketch, whiteboard, artistic, aesthetic, unique, out of the box, not boring, "doesn't look like AI", "like I drew it myself".
 ---
 
 # Archy
@@ -31,6 +31,56 @@ The style stays the same; the layout does not. Decide what the reader must see, 
 - None fits: invent a new shape (state cycle, funnel, layered stack, before and after) in the same style.
 - A series of posts: no two images share a layout. State each choice and its one-line reason before drawing.
 - `scripts/examples.py` shows how all five are built. Borrow the parts, redraw the composition.
+
+## 2c. By hand
+Switch to `scripts/hand.py` when the user wants the picture to feel made by a person. Listen for the wish, not the exact word. It arrives misspelt, half-finished, in any language, or as a complaint:
+- A way of making it: drawn, sketch, doodle, scribble, whiteboard, notes, paint, crayon, "like on paper".
+- A feeling: human, warm, cute, fun, aesthetic, artsy, cool, crazy, premium, "surprise me", "next level".
+- A complaint: boring, plain, too corporate, too clean, "looks like AI", "looks like every other diagram".
+- A comparison: a picture they attach, "like Excalidraw", "like a storybook", "like my notebook".
+
+Naming a medium below picks it. A feeling alone means you pick, by the story. A formal request (docs, a spec, a client report) with no such wish keeps the house style. If it could be either, draw by hand and say in one line that a clean version is available. Never ask the user to name a style first.
+
+Also offer it when the story is mostly numbers. Sections 1 to 3, 5, 9 and 11 still apply. Sections 6, 6b and 8 do not: compose the page freely.
+
+| The story wants to | Medium | Reference |
+|---|---|---|
+| Be read fast: a system, a comparison, benchmark results | `marker`: felt-tip on white, hatching, big numbers | `assets/example-hand-marker.png` |
+| Show its working: a sum, a cause, a trade-off, something being learned | `notebook`: squared paper, ballpoint, pencil, highlighter, red-pen notes | `assets/example-hand-notebook.jpg` |
+| Take the reader somewhere: a journey, a place, a cover picture | `wash`: dip pen and watercolour | `assets/example-hand-wash.jpg` |
+
+Say which medium and why in one line. Open its reference image and read its function in `scripts/examples_hand.py` before writing yours. One medium per picture. If the user asks for something none of them covers (chalk, blueprint), start from the nearest and pass new colours to `page()`.
+
+**Find the idea before drawing**
+1. Write the one sentence the reader should repeat to a friend. It becomes the title.
+2. List every real number: from the repo, its benchmarks, its docs, or a measurement you run now. Work out what follows from them (ratio, share, cost per item) and keep the sum.
+3. Ask what the number looks like. 23,863 pages read is a wall of squares. 12,855 km is a sea. 63 in 100 is a block of people. Draw that thing, at the right scale.
+4. Put the plain and the surprising side by side in the same units, then show what the better one costs.
+5. Three parts at most, each answering the question the one before it raises.
+
+**Turn numbers into drawings**
+| The number is | Draw |
+|---|---|
+| Two or more amounts | `bars`, lengths to one scale, value written at the end |
+| A share or a chance | `grid` of 100 squares, some filled |
+| Work over time or per machine | `grid` with a row per machine and a column per time slot, one colour per kind of work |
+| Growth or a limit | `plot` with its `curve`, two or three points named on the line |
+| A sum | Written out line by line, answer ringed |
+| A distance or duration | A scene with every object at its true position |
+| One result that matters | `stat`: number, meaning, how it was measured |
+
+- Lengths, areas and positions are exact. Only the pen wobbles. A bar too small to see gets a note saying so, never a longer bar.
+- Give a range when runs differed, and say whether lower or higher is better if it is not obvious.
+- The foot of the picture says where the numbers came from: measured (machine, version, runs) or worked out (assumptions). Say what is invented.
+- No real numbers and no way to get them: leave numbers out and draw the mechanism.
+
+**Make it look like a person drew it**
+- Vary size a lot: one thing huge, notes small. Leave some paper empty.
+- Colour only what the reader should look at. The rest stays in ink.
+- Add what a person would: a ring round the answer, an underline, an arrow from a note, a small scene. Two or three per picture, each pointing at something true.
+- Keep logos clean with `logo`; draw around them.
+- Notes sit beside what they explain. Words never cross a line or a box edge.
+- Text no smaller than 15.
 
 ## 3. Tell a story
 - Title (the product name), one plain-language promise, one three-beat motto in blue ("Devices send. The server records. Others catch up.").
@@ -102,7 +152,7 @@ Style B, the alternative to the central flow. Suggest it when there are more tha
 | Neutral hatch, panels | #c9c9c9, #eeeeee |
 
 White background. Colour carries meaning; do not add new hues (official logo colours are the exception). Purple or orange only when a diagram truly has a fourth category, such as a human step.
-Type: Space Grotesk bold for titles, Inter for everything else. Never a handwriting font: the art is hand-drawn, the text is clean.
+Type: Space Grotesk bold for titles, Inter for everything else. No handwriting fonts in this style: the art is hand-drawn, the text is clean. Section 2c has its own fonts.
 
 ### Custom fonts and colours
 The palette and type above are defaults. If the user asks for their own, use theirs and keep the roles:
@@ -125,6 +175,7 @@ npm install   # after copying scripts/package.json into the working folder
 pip install playwright==1.63.0 && playwright install chromium
 ```
 Copy `scripts/draw.py` there, write one short script per diagram that does `from draw import *`, places boxes with the zones above, and ends with `render('name')`. It writes SVG and a 2x PNG. Slides use the same size scaled, or width 1600 and height 900 with fewer words.
+For section 2c copy `scripts/hand.py` instead, start with `from hand import *` and `page('marker')`, and end with `save('name')`. It prints words that collide, cross a box edge or leave the page: fix every line, then still look at the image, because it cannot see words crossing arrows. Change `seed` in `page()` for a different hand.
 Brand colour for a simple-icons logo: pass `color=` with the hex from the package data.
 
 ## 11. Check before delivering

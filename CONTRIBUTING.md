@@ -10,7 +10,7 @@ Say what you asked for, which agent you used, what you got and what you expected
 - Run `python3 examples.py` and look at every image before you push.
 
 ## House rules
-- Text is clean, only the art is hand-drawn.
+- Text is clean, only the art is hand-drawn. The hand-drawn styles in `scripts/hand.py` are the exception.
 - No overlaps, no clipped text, no crossing arrows.
 - Examples use invented products and people.
 - Never invent a feature or a number in a diagram.

@@ -52,6 +52,8 @@ Open your project and ask in plain words:
 
 > Make a 16:9 post showing how sync works.
 
+> Use archy to draw our benchmark results by hand, in marker.
+
 You get an SVG and a 2x PNG.
 
 ## Gallery
@@ -77,6 +79,18 @@ Click any picture to enlarge it.
 | [![Scene map](skills/archy/assets/example-scene.png)](skills/archy/assets/example-scene.png)<br>**Scene map**: something moves through a place | [![Honeycomb](skills/archy/assets/example-honeycomb.png)](skills/archy/assets/example-honeycomb.png)<br>**Honeycomb**: many apps in clusters |
 
 When none of the five fits, the agent designs a new shape in the same style.
+
+### Or ask for it by hand
+
+Say "hand-drawn", "human-like" or "out of the box" and Archy changes pens. It works well for numbers: amounts are drawn to scale, and the source is written at the foot.
+
+**Marker.** Felt-tip on white, for comparisons and results.
+
+![How a database index finds one order, drawn in felt-tip with measured results](skills/archy/assets/example-hand-marker.png)
+
+| | |
+|:---:|:---:|
+| [![Notebook style](skills/archy/assets/example-hand-notebook.jpg)](skills/archy/assets/example-hand-notebook.jpg)<br>**Notebook**: shows its working | [![Watercolour style](skills/archy/assets/example-hand-wash.jpg)](skills/archy/assets/example-hand-wash.jpg)<br>**Watercolour**: a place or a journey |
 
 <sub>The Google Drive, Razorpay and Webex diagrams are unofficial explainers made from public sources. Archy is not affiliated with those companies, and their logos belong to them. ZipCab and ShopMint are invented.</sub>
 

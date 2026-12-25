@@ -31,6 +31,7 @@ const G = '../docs/showcase/', A = '../skills/archy/assets/';
 const D = 'art/';
 const imgs = {
   iceberg: D + 'iceberg.png', waterfall: D + 'waterfall.png', bisect: D + 'bisect.png', cycle: D + 'cycle.png',
+  'hand-marker': A + 'example-hand-marker.png', 'hand-notebook': A + 'example-hand-notebook.jpg', 'hand-wash': A + 'example-hand-wash.jpg',
   flow: G + 'google-drive-sync.png', lanes: G + 'razorpay-payment.png', architecture: G + 'webex-architecture.png',
   map: A + 'example-scene.png', honeycomb: A + 'example-honeycomb.png',
   'sakring-1': G + '1-how-it-works.png', 'sakring-2': G + '2-who-talks-to-whom.png', 'sakring-3': G + '3-made-of.png', 'sakring-4': G + '4-new-country.png',
