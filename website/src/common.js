@@ -1,7 +1,9 @@
 import './style.css';
+import { inject } from '@vercel/analytics';
 import { $, $$, sketch, copy, crowd } from './util.js';
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const base = import.meta.env.BASE_URL;
+if (import.meta.env.PROD) inject({ mode: 'production' }); // page views in Vercel Web Analytics
 
 const redraw = () => $$('[data-sk]').forEach(sketch);
 redraw(); document.fonts?.ready.then(redraw);
